@@ -31,9 +31,9 @@ window.STORE_CONFIG = {
     "gold-40000": 3254000,
 
     // --- Lumivara Silver ---
-    "silver-1m": 11000,
-    "silver-5m": 55000,
-    "silver-10m": 110000,
+    "silver-1m": 15000,
+    "silver-5m": 75000,
+    "silver-10m": 150000,
 
     // --- Premium Membership (30 - 365 Hari) ---
     "prem-30": 236000,
