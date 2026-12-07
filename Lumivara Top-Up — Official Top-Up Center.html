@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumivara Top-Up — Official Top-Up Center</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Silkscreen, Press Start 2P & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        pixel: ['"Silkscreen"', '"Press Start 2P"', 'monospace'],
+                    },
+                    colors: {
+                        lumi: {
+                            bg: '#090d16',
+                            surface: '#111827',
+                            card: '#182236',
+                            cardHover: '#1e2b44',
+                            border: '#26344e',
+                            gold: '#f59e0b',
+                            goldLight: '#fbbf24',
+                            mystic: '#3b82f6',
+                            emerald: '#10b981',
+                        }
+                    },
+                    boxShadow: {
+                        'pixel-gold': '0 4px 0 0 #b45309, 0 10px 25px rgba(245, 158, 11, 0.25)',
+                        'pixel-card': 'inset 0 1px 0 0 rgba(255,255,255,0.06), 0 14px 32px rgba(0,0,0,0.45)',
+                        'pixel-selected': '0 0 0 2px #fbbf24, 0 10px 26px rgba(251, 191, 36, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-lumi-bg text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-slate-950 min-h-screen flex flex-col overflow-x-hidden pb-32 lg:pb-0">
+
+    <!-- Subtle Pixel Dot Matrix & RPG Ambient Lighting -->
+    <div class="fixed inset-0 pointer-events-none z-0 opacity-20" style="background-image: radial-gradient(#334155 1px, transparent 1px); background-size: 22px 22px;"></div>
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-28 left-1/4 w-[500px] h-[500px] bg-amber-500/10 rounded-full blur-[140px]"></div>
+        <div class="absolute top-1/3 right-0 w-[450px] h-[450px] bg-blue-500/10 rounded-full blur-[140px]"></div>
+        <div class="absolute bottom-0 left-10 w-[400px] h-[400px] bg-emerald-500/10 rounded-full blur-[140px]"></div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-20 right-4 sm:right-6 z-[100] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- 1. HEADER & NAVIGASI (TUNGGAL & BERSIH)                               -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-lumi-bg/92 backdrop-blur-xl border-b-2 border-lumi-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+                
+                <!-- Brand Logo & Sub-badge -->
+                <a href="#topup-workspace" class="flex items-center gap-3 min-w-0 group">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-b from-amber-400 to-amber-600 p-0.5 shadow-md shrink-0 group-hover:scale-105 transition-transform">
+                        <div class="w-full h-full bg-[#0d1322] rounded-[10px] flex items-center justify-center">
+                            <!-- Custom Pixel-Art Lumivara Gold Emblem -->
+                            <svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                                <rect x="4" y="1" width="8" height="1" fill="#fef08a"/>
+                                <rect x="2" y="2" width="12" height="2" fill="#fde047"/>
+                                <rect x="1" y="4" width="14" height="8" fill="#f59e0b"/>
+                                <rect x="2" y="12" width="12" height="2" fill="#d97706"/>
+                                <rect x="4" y="14" width="8" height="1" fill="#b45309"/>
+                                <!-- Pixel L & Mystic Sapphire -->
+                                <rect x="5" y="4" width="2" height="8" fill="#fef9c3"/>
+                                <rect x="5" y="10" width="6" height="2" fill="#fef9c3"/>
+                                <rect x="9" y="5" width="2" height="2" fill="#3b82f6"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h1 class="font-pixel font-bold text-sm sm:text-lg lg:text-xl tracking-tight text-amber-300 truncate">
+                                LUMIVARA TOP-UP
+                            </h1>
+                            <span class="px-2 py-0.5 rounded-md bg-blue-500/15 border border-blue-400/40 font-pixel text-[10px] text-blue-300">
+                                Official Top-Up Center
+                            </span>
+                        </div>
+                        <p class="text-[11px] sm:text-xs text-slate-400 truncate mt-0.5">
+                            Lumivara Online • Classic 2D Pixel-Art Fantasy MMORPG
+                        </p>
+                    </div>
+                </a>
+
+                <!-- Single Action Button: Cek Transaksi -->
+                <nav class="flex items-center shrink-0">
+                    <button 
+                        type="button"
+                        onclick="openTrackModal()"
+                        class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl bg-lumi-card hover:bg-lumi-cardHover border border-lumi-border text-xs font-semibold text-slate-100 hover:text-amber-300 transition-all cursor-pointer shadow-sm"
+                    >
+                        <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                        </svg>
+                        <span>Cek Transaksi</span>
+                    </button>
+                </nav>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- KONTEN UTAMA                                                          -->
+    <!-- ===================================================================== -->
+    <main id="topup-workspace" class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-7">
+
+        <!-- 2. HERO SECTION & INFO BANNER                                     -->
+        <section class="relative rounded-3xl overflow-hidden border-2 border-lumi-border bg-gradient-to-br from-[#131d31] via-[#111827] to-[#0f172a] p-6 sm:p-8 shadow-pixel-card">
+            <!-- Pixel Corner Accents -->
+            <div class="absolute top-3 left-3 w-2 h-2 bg-amber-400"></div>
+            <div class="absolute top-3 right-3 w-2 h-2 bg-amber-400"></div>
+            <div class="absolute bottom-3 left-3 w-2 h-2 bg-blue-400"></div>
+            <div class="absolute bottom-3 right-3 w-2 h-2 bg-emerald-400"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <!-- Custom Pixel-Art RPG Treasure & Crest Showcase -->
+                <div class="lg:col-span-4 flex justify-center">
+                    <div class="w-full max-w-[270px] rounded-2xl bg-[#090d16] border-2 border-amber-400/35 p-5 flex flex-col items-center text-center shadow-lg">
+                        <svg class="w-28 h-24 drop-shadow-[0_6px_16px_rgba(245,158,11,0.35)]" viewBox="0 0 32 24" shape-rendering="crispEdges">
+                            <!-- Crown -->
+                            <rect x="11" y="1" width="2" height="2" fill="#fde047"/>
+                            <rect x="15" y="0" width="2" height="3" fill="#fef08a"/>
+                            <rect x="19" y="1" width="2" height="2" fill="#fde047"/>
+                            <rect x="11" y="3" width="10" height="2" fill="#f59e0b"/>
+                            <rect x="15" y="3" width="2" height="1" fill="#3b82f6"/>
+
+                            <!-- Gold Coin Stack Left -->
+                            <rect x="3" y="11" width="6" height="1" fill="#fef08a"/>
+                            <rect x="2" y="12" width="8" height="6" fill="#facc15"/>
+                            <rect x="3" y="18" width="6" height="1" fill="#ca8a04"/>
+                            <rect x="5" y="13" width="2" height="4" fill="#fef9c3"/>
+
+                            <!-- Center Treasure Chest -->
+                            <rect x="10" y="9" width="12" height="3" fill="#92400e"/>
+                            <rect x="10" y="9" width="2" height="11" fill="#fbbf24"/>
+                            <rect x="20" y="9" width="2" height="11" fill="#fbbf24"/>
+                            <rect x="12" y="12" width="8" height="2" fill="#fde047"/>
+                            <rect x="10" y="14" width="12" height="6" fill="#78350f"/>
+                            <rect x="15" y="12" width="2" height="4" fill="#fef9c3"/>
+
+                            <!-- Mystic Shield Right -->
+                            <rect x="24" y="10" width="6" height="6" fill="#3b82f6"/>
+                            <rect x="25" y="16" width="4" height="2" fill="#2563eb"/>
+                            <rect x="26" y="18" width="2" height="1" fill="#1d4ed8"/>
+                            <rect x="26" y="12" width="2" height="2" fill="#93c5fd"/>
+                        </svg>
+                        <span class="mt-2 font-pixel text-xs text-amber-300">LUMIVARA ONLINE</span>
+                        <span class="text-[11px] text-slate-400 mt-1">5 Server Region: SEA • NE • EUR • NAM • OC</span>
+                    </div>
+                </div>
+
+                <!-- Hero Info & 3 Kegunaan Gold -->
+                <div class="lg:col-span-8 space-y-4">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/40 font-pixel text-[11px] text-emerald-300">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            PROSES CEPAT VIA ADMIN WA / TELEGRAM / DISCORD
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-blue-500/15 border border-blue-400/35 text-[11px] font-semibold text-blue-300">
+                            100% Tanpa Login Akun
+                        </span>
+                    </div>
+
+                    <h2 class="font-pixel text-lg sm:text-2xl lg:text-[26px] text-white leading-snug">
+                        Top-Up <span class="text-amber-300">Lumivara Gold</span>, <span class="text-blue-400">Premium</span> &amp; <span class="text-emerald-400">Starter Pack</span>
+                    </h2>
+
+                    <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                        Isi data karakter dan pilih paket <strong>Lumivara Online</strong> favoritmu. Setelah memilih metode pembayaran, pesananmu langsung diteruskan otomatis ke <strong>Admin WhatsApp, Telegram, atau Discord</strong> untuk pemrosesan kilat.
+                    </p>
+
+                    <!-- Info Bar 3 Kegunaan Utama Gold -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                        <div class="rounded-2xl bg-lumi-bg/90 border border-lumi-border p-3.5 flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                                    <rect x="2" y="4" width="2" height="3" fill="#fde047"/>
+                                    <rect x="7" y="2" width="2" height="5" fill="#fef08a"/>
+                                    <rect x="12" y="4" width="2" height="3" fill="#fde047"/>
+                                    <rect x="2" y="7" width="12" height="6" fill="#f59e0b"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-white">Premium Membership</p>
+                                <p class="text-[11px] text-slate-400">+50% Carry Weight &amp; Bonus EXP</p>
+                            </div>
+                        </div>
+
+                        <div class="rounded-2xl bg-lumi-bg/90 border border-lumi-border p-3.5 flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-amber-400/15 text-amber-300 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                                    <rect x="5" y="2" width="6" height="2" fill="#fde047"/>
+                                    <rect x="3" y="4" width="10" height="10" fill="#f59e0b"/>
+                                    <rect x="6" y="6" width="4" height="4" fill="#fef9c3"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-white">Item Mall</p>
+                                <p class="text-[11px] text-slate-400">Kostum, Pet &amp; Item Pendukung</p>
+                            </div>
+                        </div>
+
+                        <div class="rounded-2xl bg-lumi-bg/90 border border-lumi-border p-3.5 flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                                    <rect x="2" y="4" width="10" height="2" fill="#34d399"/>
+                                    <rect x="10" y="2" width="2" height="6" fill="#34d399"/>
+                                    <rect x="4" y="10" width="10" height="2" fill="#fbbf24"/>
+                                    <rect x="4" y="8" width="2" height="6" fill="#fbbf24"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-white">Gold Exchange</p>
+                                <p class="text-[11px] text-slate-400">Tukar Gold dengan Silver Pemain</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- WORKSPACE 2 KOLOM: FORM 4 LANGKAH (KIRI) & STICKY SUMMARY (KANAN)     -->
+        <!-- ===================================================================== -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+            <!-- KOLOM KIRI: FORM 4 LANGKAH (8 COLS) -->
+            <div class="lg:col-span-8 space-y-6">
+
+                <!-- 3. STEP 1: DATA AKUN & KONFIRMASI MANDIRI (TANPA SIMULASI ACAK) -->
+                <section class="bg-lumi-surface border-2 border-lumi-border rounded-3xl p-5 sm:p-7 shadow-pixel-card space-y-5">
+                    <div class="flex items-center justify-between gap-2 border-b border-lumi-border pb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-amber-400 text-slate-950 font-pixel font-bold text-sm flex items-center justify-center shadow">
+                                1
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white text-base sm:text-lg">Data Akun &amp; Konfirmasi Mandiri</h3>
+                                <p class="text-xs text-slate-400">Masukkan Character Name / User ID serta Region Server akunmu</p>
+                            </div>
+                        </div>
+                        <button 
+                            type="button" 
+                            onclick="openGuideModal()" 
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-lumi-bg hover:bg-lumi-card border border-lumi-border text-xs text-amber-300 font-semibold transition-colors cursor-pointer shrink-0"
+                        >
+                            <span>Panduan ID</span>
+                        </button>
+                    </div>
+
+                    <!-- Input Character Name / User ID -->
+                    <div>
+                        <label for="account-input" class="block text-xs font-semibold text-slate-300 mb-1.5">
+                            Character Name / User ID <span class="text-rose-400">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="account-input"
+                            oninput="syncAccountPreview()"
+                            placeholder="Ketik persis Character Name atau User ID akun Lumivara Online..."
+                            class="w-full bg-lumi-bg border-2 border-lumi-border focus:border-amber-400 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-all"
+                        >
+                    </div>
+
+                    <!-- Pill Selector 5 Official Server Regions -->
+                    <div class="space-y-2">
+                        <label class="block text-xs font-semibold text-slate-300">
+                            Pilih Server Region <span class="text-rose-400">*</span>
+                        </label>
+                        <div id="region-pills-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Live Preview Tujuan Pengiriman -->
+                    <div class="rounded-2xl bg-lumi-bg border-2 border-blue-500/35 p-4 space-y-3.5">
+                        <div class="flex items-center justify-between gap-2 border-b border-lumi-border/80 pb-2.5">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-300">
+                                Preview Tujuan Pengiriman
+                            </span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-[10px] font-semibold text-slate-300">
+                                Verifikasi Mandiri
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                            <div class="rounded-xl bg-lumi-surface border border-lumi-border p-3">
+                                <span class="text-[10px] text-slate-400 block">Character Name / User ID</span>
+                                <span id="preview-uid" class="font-mono font-bold text-sm text-slate-400 mt-0.5 block break-all">
+                                    (Belum diisi)
+                                </span>
+                            </div>
+                            <div class="rounded-xl bg-lumi-surface border border-lumi-border p-3">
+                                <span class="text-[10px] text-slate-400 block">Region Server</span>
+                                <span id="preview-region" class="font-bold text-sm text-amber-300 mt-0.5 block">
+                                    SEA (Southeast Asia)
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Catatan Jujur & Transparan -->
+                        <div class="flex items-start gap-2.5 rounded-xl bg-amber-500/10 border border-amber-400/30 p-3 text-[11px] text-amber-200/95 leading-relaxed">
+                            <span class="font-bold text-amber-400 shrink-0">Catatan:</span>
+                            <p>
+                                Pengecekan otomatis langsung ke API server game belum tersedia. Mohon periksa kembali ejaan <strong>Character Name / User ID</strong> serta pilihan <strong>Region Server</strong> sebelum melanjutkan pesanan.
+                            </p>
+                        </div>
+
+                        <!-- Mandatory Confirmation Checkbox -->
+                        <label for="confirm-checkbox" class="flex items-start gap-3 p-3 rounded-xl bg-lumi-surface hover:bg-lumi-card border border-lumi-border cursor-pointer transition-colors select-none">
+                            <input 
+                                type="checkbox" 
+                                id="confirm-checkbox"
+                                onchange="syncAccountPreview()"
+                                class="mt-0.5 w-4 h-4 rounded border-slate-600 bg-lumi-bg text-amber-400 focus:ring-amber-400 focus:ring-offset-0 cursor-pointer shrink-0"
+                            >
+                            <span class="text-xs text-slate-200 leading-snug">
+                                Saya memastikan <strong>Character Name / User ID</strong> dan <strong>Region Server</strong> sudah benar sesuai profil akun game saya. <span class="text-rose-400">*</span>
+                            </span>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- 4. STEP 2: PILIH NOMINAL / PAKET (3 TABS) -->
+                <section class="bg-lumi-surface border-2 border-lumi-border rounded-3xl p-5 sm:p-7 shadow-pixel-card space-y-5">
+                    <div class="flex items-center gap-3 border-b border-lumi-border pb-4">
+                        <div class="w-9 h-9 rounded-xl bg-amber-400 text-slate-950 font-pixel font-bold text-sm flex items-center justify-center shadow">
+                            2
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white text-base sm:text-lg">Pilih Nominal / Paket</h3>
+                            <p class="text-xs text-slate-400">Tersedia paket Lumivara Gold, Premium Membership, dan New User &amp; Starter Pack</p>
+                        </div>
+                    </div>
+
+                    <!-- 3 Category Tabs -->
+                    <div id="category-tabs" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <!-- Rendered by JS -->
+                    </div>
+
+                    <!-- Category Description Banner -->
+                    <div id="category-banner" class="rounded-2xl bg-lumi-bg/90 border border-lumi-border p-3.5 text-xs text-slate-300">
+                        <!-- Rendered by JS -->
+                    </div>
+
+                    <!-- Package Grid -->
+                    <div id="package-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
+                        <!-- Rendered by JS -->
+                    </div>
+                </section>
+
+                <!-- 5. STEP 3: PILIH METODE PEMBAYARAN -->
+                <section class="bg-lumi-surface border-2 border-lumi-border rounded-3xl p-5 sm:p-7 shadow-pixel-card space-y-5">
+                    <div class="flex items-center gap-3 border-b border-lumi-border pb-4">
+                        <div class="w-9 h-9 rounded-xl bg-amber-400 text-slate-950 font-pixel font-bold text-sm flex items-center justify-center shadow">
+                            3
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white text-base sm:text-lg">Pilih Metode Pembayaran</h3>
+                            <p class="text-xs text-slate-400">Nominal akhir (Harga Paket - Diskon + Biaya Admin) otomatis tampil di setiap kartu</p>
+                        </div>
+                    </div>
+
+                    <div id="payment-methods-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <!-- Rendered by JS -->
+                    </div>
+                </section>
+
+                <!-- 6. STEP 4: KODE PROMO -->
+                <section class="bg-lumi-surface border-2 border-lumi-border rounded-3xl p-5 sm:p-7 shadow-pixel-card space-y-5">
+                    <div class="flex items-center gap-3 border-b border-lumi-border pb-4">
+                        <div class="w-9 h-9 rounded-xl bg-amber-400 text-slate-950 font-pixel font-bold text-sm flex items-center justify-center shadow">
+                            4
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white text-base sm:text-lg">Kode Promo (Opsional)</h3>
+                            <p class="text-xs text-slate-400">Gunakan kode promo aktif untuk mendapatkan potongan harga instan</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="flex flex-col sm:flex-row gap-2.5">
+                            <input 
+                                type="text" 
+                                id="promo-code-input"
+                                placeholder="Masukkan kode promo (contoh: LUMIVARA atau NEWUSER)..."
+                                class="w-full bg-lumi-bg border-2 border-lumi-border focus:border-amber-400 rounded-xl px-4 py-3 text-sm font-mono uppercase text-white placeholder-slate-500 outline-none"
+                            >
+                            <button 
+                                type="button"
+                                onclick="applyPromo()"
+                                class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm shrink-0 transition-colors cursor-pointer"
+                            >
+                                Terapkan Kode
+                            </button>
+                        </div>
+
+                        <div id="quick-promo-buttons" class="flex flex-wrap items-center gap-2">
+                            <!-- Rendered by JS from STORE_CONFIG.promos -->
+                        </div>
+
+                        <p id="promo-status-text" class="text-xs text-slate-400"></p>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- KOLOM KANAN: STICKY ORDER SUMMARY & SOCIAL MEDIA REDIRECT BUTTONS (4 COLS) -->
+            <aside class="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
+                <div class="bg-lumi-surface border-2 border-lumi-border rounded-3xl p-6 shadow-pixel-card space-y-5 relative overflow-hidden">
+                    <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-amber-400 via-blue-500 to-emerald-400"></div>
+
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-pixel text-sm sm:text-base text-amber-300">RINGKASAN ORDER</h3>
+                        <span class="px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 text-[10px] font-bold">
+                            DIRECT ADMIN
+                        </span>
+                    </div>
+
+                    <!-- Rincian Tujuan -->
+                    <div class="bg-lumi-bg border border-lumi-border rounded-2xl p-4 space-y-2.5 text-xs">
+                        <div class="flex justify-between items-start gap-2">
+                            <span class="text-slate-400 shrink-0">Character / ID</span>
+                            <span id="sum-uid" class="font-bold text-slate-400 text-right break-all">Belum diisi</span>
+                        </div>
+                        <div class="flex justify-between items-center gap-2">
+                            <span class="text-slate-400">Server Region</span>
+                            <span id="sum-region" class="font-semibold text-blue-300 text-right">SEA (Southeast Asia)</span>
+                        </div>
+                        <div class="flex justify-between items-center gap-2 pt-1.5 border-t border-lumi-border/70">
+                            <span class="text-slate-400">Konfirmasi Data</span>
+                            <span id="sum-confirm" class="text-[11px] font-bold text-amber-400">Belum dicentang</span>
+                        </div>
+                    </div>
+
+                    <!-- Rincian Biaya -->
+                    <div class="space-y-2.5 text-xs sm:text-sm border-t border-lumi-border pt-4">
+                        <div class="flex justify-between items-start gap-2">
+                            <span class="text-slate-400">Item Terpilih</span>
+                            <span id="sum-item" class="font-bold text-white text-right">260 Gold</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-400">Harga Paket</span>
+                            <span id="sum-subtotal" class="text-slate-200">Rp 39.000</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-400">Pembayaran</span>
+                            <span id="sum-payment" class="font-semibold text-amber-200 text-right">QRIS</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-400">Biaya Admin</span>
+                            <span id="sum-admin" class="text-slate-300">Rp 0</span>
+                        </div>
+                        <div id="sum-discount-row" class="hidden flex justify-between items-center text-emerald-400 font-semibold">
+                            <span>Diskon Promo</span>
+                            <span id="sum-discount">-Rp 0</span>
+                        </div>
+                    </div>
+
+                    <!-- Total Akhir -->
+                    <div class="border-t border-lumi-border pt-4 flex items-baseline justify-between">
+                        <span class="text-sm font-bold text-slate-200">Total Tagihan</span>
+                        <span id="sum-total" class="text-2xl font-extrabold text-amber-300">Rp 39.000</span>
+                    </div>
+
+                    <!-- Tombol Checkout Langsung ke Sosial Media Admin -->
+                    <div class="space-y-2.5 pt-1">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 text-center">
+                            Kirim Order ke Admin Sekarang:
+                        </p>
+                        <div id="desktop-social-buttons" class="space-y-2.5">
+                            <!-- Rendered by JS -->
+                        </div>
+                        <p id="checkout-status-hint" class="text-[11px] text-center text-amber-300/90 leading-snug pt-0.5">
+                            Isi Character Name / User ID dan centang konfirmasi data pada Langkah 1.
+                        </p>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- FIXED MOBILE BOTTOM BAR                                               -->
+    <!-- ===================================================================== -->
+    <div class="fixed bottom-0 inset-x-0 z-30 lg:hidden bg-lumi-surface/95 backdrop-blur-xl border-t-2 border-lumi-border px-4 py-3 shadow-2xl">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+            <div class="min-w-0">
+                <p id="mob-item-label" class="text-[11px] text-slate-400 truncate">260 Gold • QRIS</p>
+                <div class="flex items-baseline gap-2">
+                    <span id="mob-total-label" class="text-lg font-extrabold text-amber-300">Rp 39.000</span>
+                    <span id="mob-disc-badge" class="hidden text-[10px] font-bold text-emerald-400">Hemat</span>
+                </div>
+            </div>
+            <div id="mobile-social-buttons" class="flex items-center gap-1.5 shrink-0">
+                <!-- Rendered by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- FOOTER                                                                -->
+    <!-- ===================================================================== -->
+    <footer class="relative z-10 bg-[#060911] border-t-2 border-lumi-border mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="text-center md:text-left space-y-1">
+                    <div class="flex items-center justify-center md:justify-start gap-2">
+                        <span class="font-pixel text-sm text-amber-300">LUMIVARA TOP-UP</span>
+                        <span class="text-[11px] px-2 py-0.5 rounded bg-blue-500/15 text-blue-300 border border-blue-400/30">Official Top-Up Center</span>
+                    </div>
+                    <p class="text-xs text-slate-400">
+                        Top-Up Resmi Lumivara Online — Lumivara Gold, Premium Membership, serta New User &amp; Starter Pack.
+                    </p>
+                </div>
+                <div class="flex items-center gap-4 text-xs text-slate-400">
+                    <button type="button" onclick="openGuideModal()" class="hover:text-amber-300 cursor-pointer">Panduan ID</button>
+                    <span>•</span>
+                    <button type="button" onclick="openTrackModal()" class="hover:text-amber-300 cursor-pointer">Cek Transaksi</button>
+                </div>
+            </div>
+            <div class="border-t border-lumi-border/60 mt-5 pt-4 text-center text-[11px] text-slate-500">
+                &copy; 2026 Lumivara Top-Up — Official Top-Up Center. Seluruh hak cipta dilindungi.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL KONFIRMASI INVOICE & REDIRECT SOSIAL MEDIA                      -->
+    <!-- ===================================================================== -->
+    <div id="invoice-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/85 backdrop-blur-md">
+        <div class="min-h-screen px-4 py-6 flex items-center justify-center">
+            <div class="relative w-full max-w-lg bg-lumi-surface border-2 border-lumi-border rounded-3xl shadow-2xl overflow-hidden">
+                
+                <!-- Modal Header -->
+                <div id="inv-modal-banner" class="p-5 text-center border-b border-lumi-border bg-gradient-to-r from-amber-500/15 via-blue-500/15 to-emerald-500/15 space-y-1.5">
+                    <span id="inv-platform-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 border border-emerald-400/40 text-emerald-300">
+                        INVOICE TERBUAT
+                    </span>
+                    <h3 class="font-pixel text-base sm:text-lg text-white">PESANAN SIAP DIKIRIM</h3>
+                    <p id="inv-helper-desc" class="text-xs text-slate-300">
+                        Pesanan telah tercatat di riwayat transaksi. Jika tab sosial media belum terbuka otomatis, gunakan tombol di bawah.
+                    </p>
+                </div>
+
+                <!-- Invoice Details -->
+                <div class="p-5 sm:p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+                    <div class="bg-lumi-bg border border-lumi-border rounded-2xl p-4 space-y-2 text-xs sm:text-sm">
+                        <div class="flex justify-between items-center pb-2 border-b border-lumi-border">
+                            <span class="text-slate-400">Nomor Invoice</span>
+                            <div class="flex items-center gap-1.5">
+                                <span id="modal-inv-id" class="font-mono font-bold text-amber-300">INV-LMV-0000</span>
+                                <button type="button" onclick="copyPlainText(document.getElementById('modal-inv-id').textContent, 'Nomor Invoice')" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-[10px] font-bold text-white cursor-pointer">
+                                    Salin
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex justify-between gap-2">
+                            <span class="text-slate-400">Character / ID</span>
+                            <span id="modal-inv-uid" class="font-mono font-bold text-white text-right break-all">-</span>
+                        </div>
+                        <div class="flex justify-between gap-2">
+                            <span class="text-slate-400">Server Region</span>
+                            <span id="modal-inv-region" class="font-semibold text-blue-300 text-right">-</span>
+                        </div>
+                        <div class="flex justify-between gap-2">
+                            <span class="text-slate-400">Paket Item</span>
+                            <span id="modal-inv-item" class="font-bold text-amber-300 text-right">-</span>
+                        </div>
+                        <div class="flex justify-between gap-2">
+                            <span class="text-slate-400">Metode Bayar</span>
+                            <span id="modal-inv-pay" class="text-slate-200 text-right">-</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-2 border-t border-lumi-border">
+                            <span class="font-bold text-slate-200">Total Tagihan</span>
+                            <span id="modal-inv-total" class="text-lg font-extrabold text-amber-300">Rp 0</span>
+                        </div>
+                    </div>
+
+                    <!-- Copyable Formatted Order Message -->
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-slate-300">Format Pesan Order Otomatis</span>
+                            <button type="button" onclick="copyFormattedInvoiceMessage()" class="px-2.5 py-1 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/40 text-[11px] font-bold text-amber-300 cursor-pointer">
+                                Salin Format Pesan
+                            </button>
+                        </div>
+                        <pre id="modal-inv-message" class="bg-lumi-bg border border-lumi-border rounded-xl p-3 text-[11px] font-mono text-slate-200 whitespace-pre-wrap leading-relaxed select-all"></pre>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="space-y-2 pt-1">
+                        <a id="modal-reopen-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg transition-all">
+                            <span>Buka Kembali Chat Admin</span>
+                        </a>
+                        <button type="button" onclick="closeInvoiceModal()" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-semibold cursor-pointer">
+                            Tutup Jendela
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL CEK TRANSAKSI & RIWAYAT                                         -->
+    <!-- ===================================================================== -->
+    <div id="track-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/85 backdrop-blur-sm">
+        <div class="min-h-screen px-4 py-6 flex items-center justify-center">
+            <div class="relative w-full max-w-xl bg-lumi-surface border-2 border-lumi-border rounded-3xl shadow-2xl overflow-hidden">
+                <div class="p-5 sm:p-6 border-b border-lumi-border flex items-center justify-between">
+                    <div>
+                        <h3 class="font-pixel text-sm sm:text-base text-amber-300">CEK TRANSAKSI</h3>
+                        <p class="text-xs text-slate-400 mt-0.5">Cari nomor invoice atau pilih dari riwayat order tersimpan</p>
+                    </div>
+                    <button type="button" onclick="closeTrackModal()" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-bold text-slate-300 cursor-pointer">
+                        Tutup
+                    </button>
+                </div>
+
+                <div class="p-5 sm:p-6 space-y-5">
+                    <div>
+                        <label for="track-input" class="block text-xs font-semibold text-slate-300 mb-1.5">Nomor Invoice</label>
+                        <div class="flex gap-2">
+                            <input 
+                                type="text" 
+                                id="track-input"
+                                placeholder="Contoh: INV-LMV-20261001"
+                                class="w-full bg-lumi-bg border-2 border-lumi-border focus:border-amber-400 rounded-xl px-4 py-3 text-sm font-mono uppercase text-white placeholder-slate-500 outline-none"
+                            >
+                            <button 
+                                type="button"
+                                onclick="searchTransaction()"
+                                class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm shrink-0 cursor-pointer"
+                            >
+                                Lacak
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="track-result-box" class="hidden"></div>
+
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Riwayat Transaksi Tersimpan</p>
+                            <button type="button" onclick="clearTransactionHistory()" class="text-[11px] text-rose-400 hover:underline cursor-pointer">
+                                Hapus Riwayat
+                            </button>
+                        </div>
+                        <div id="track-history-list" class="space-y-2 max-h-60 overflow-y-auto pr-1">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL PANDUAN ID & REGION                                             -->
+    <!-- ===================================================================== -->
+    <div id="guide-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/85 backdrop-blur-sm">
+        <div class="min-h-screen px-4 py-6 flex items-center justify-center">
+            <div class="relative w-full max-w-md bg-lumi-surface border-2 border-lumi-border rounded-3xl shadow-2xl overflow-hidden">
+                <div class="p-5 border-b border-lumi-border flex items-center justify-between">
+                    <h3 class="font-pixel text-xs sm:text-sm text-amber-300">PANDUAN ID &amp; SERVER REGION</h3>
+                    <button type="button" onclick="closeGuideModal()" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-bold text-slate-300 cursor-pointer">
+                        Tutup
+                    </button>
+                </div>
+                <div class="p-5 space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    <div class="bg-lumi-bg border border-lumi-border rounded-2xl p-4 space-y-1">
+                        <p class="font-bold text-amber-300">1. Salin Character Name / User ID</p>
+                        <p class="text-slate-400 text-xs">Buka profil karakter di dalam game <strong class="text-white">Lumivara Online</strong> dan salin persis penulisan <strong class="text-white">Character Name</strong> (huruf besar/kecil berpengaruh) atau <strong class="text-white">User ID</strong>.</p>
+                    </div>
+                    <div class="bg-lumi-bg border border-lumi-border rounded-2xl p-4 space-y-1">
+                        <p class="font-bold text-blue-300">2. Pilih Region Server yang Tepat</p>
+                        <p class="text-slate-400 text-xs">Pilih region tempat karaktermu bermain: <strong class="text-white">SEA</strong> (Southeast Asia), <strong class="text-white">NE</strong> (Northeast Asia), <strong class="text-white">EUR</strong> (Europe), <strong class="text-white">NAM</strong> (North America), atau <strong class="text-white">OC</strong> (Oceania).</p>
+                    </div>
+                    <div class="bg-lumi-bg border border-lumi-border rounded-2xl p-4 space-y-1">
+                        <p class="font-bold text-emerald-300">3. Ketentuan New User &amp; Starter Pack</p>
+                        <p class="text-slate-400 text-xs">Paket <strong class="text-white">Launch Pack 7</strong>, <strong class="text-white">Launch Pack 15</strong>, dan <strong class="text-white">Starter Pack</strong> berlaku maksimal <strong class="text-white">1x Per Akun</strong>.</p>
+                    </div>
+                    <button type="button" onclick="closeGuideModal()" class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm cursor-pointer">
+                        Mengerti
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+    <!-- ===================================================================== -->
+    <script>
+        /* =====================================================================
+         * KONFIGURASI UTAMA TOKO (EDIT BAGIAN INI SAJA SEBELUM PUBLISH)
+         * =====================================================================
+         * Panduan Pemilik Toko:
+         * 1. Ubah 'contacts' di bawah untuk mengatur tujuan order WhatsApp,
+         *    Telegram, dan Discord Anda. Ubah 'enabled: false' jika ingin
+         *    menyembunyikan salah satu tombol sosial media.
+         * 2. Ubah 'promos' untuk menyesuaikan kode promo dan potongan harga.
+         * 3. Ubah nilai nominal (dalam Rupiah, angka tanpa titik) pada bagian
+         *    'prices' untuk mengatur harga jual masing-masing dari 16 paket.
+         * ===================================================================== */
+        const STORE_CONFIG = {
+            // A. PENGATURAN KONTAK ADMIN (TUJUAN CHECKOUT OTOMATIS)
+            contacts: {
+                whatsapp: {
+                    enabled: true,              // true = tampilkan tombol WhatsApp, false = sembunyikan
+                    number: '6281234567890'     // Nomor WA format internasional tanpa '+' atau '0' (contoh: 6281234567890)
+                },
+                telegram: {
+                    enabled: true,              // true = tampilkan tombol Telegram, false = sembunyikan
+                    username: 'adminlumivara'   // Username Telegram tanpa '@' (contoh: adminlumivara)
+                },
+                discord: {
+                    enabled: true,                      // true = tampilkan tombol Discord, false = sembunyikan
+                    url: 'https://discord.gg/lumivara'  // Link invite server Discord atau link profil DM Discord Anda
+                }
+            },
+
+            // B. PENGATURAN KODE PROMO AKTIF
+            promos: {
+                LUMIVARA: {
+                    code: 'LUMIVARA',
+                    type: 'flat',
+                    value: 3000,
+                    max: 3000,
+                    badgeLabel: 'Pakai LUMIVARA (Diskon Rp 3.000)',
+                    activeText: 'Kode LUMIVARA aktif (Diskon Rp 3.000).'
+                },
+                NEWUSER: {
+                    code: 'NEWUSER',
+                    type: 'percent',
+                    value: 10,
+                    max: 15000,
+                    badgeLabel: 'Pakai NEWUSER (Diskon 10% s/d Rp 15.000)',
+                    activeText: 'Kode NEWUSER aktif (Diskon 10% maksimal Rp 15.000).'
+                }
+            },
+
+            // C. DAFTAR HARGA RESMI 16 PAKET TOKO (DALAM RUPIAH)
+            prices: {
+                // 1. Kategori: Lumivara Gold (8 Paket)
+                'gold-260':   39000,
+                'gold-530':   79000,
+                'gold-1100':  149000,
+                'gold-2300':  299000,
+                'gold-4700':  599000,
+                'gold-9000':  1199000,
+                'gold-19000': 2299000,
+                'gold-40000': 4999000,
+
+                // 2. Kategori: Premium Membership (5 Paket)
+                'prem-30':    49000,
+                'prem-60':    95000,
+                'prem-90':    139000,
+                'prem-180':   269000,
+                'prem-365':   499000,
+
+                // 3. Kategori: New User & Starter Pack (3 Paket)
+                'pack-launch-7':  29000,
+                'pack-launch-15': 59000,
+                'pack-starter':   19000
+            }
+        };
+
+        // 1. OFFICIAL 5 SERVER REGIONS
+        const REGIONS = [
+            { code: 'SEA', name: 'Southeast Asia', full: 'SEA (Southeast Asia)' },
+            { code: 'NE',  name: 'Northeast Asia', full: 'NE (Northeast Asia)' },
+            { code: 'EUR', name: 'Europe',         full: 'EUR (Europe)' },
+            { code: 'NAM', name: 'North America',  full: 'NAM (North America)' },
+            { code: 'OC',  name: 'Oceania',        full: 'OC (Oceania)' }
+        ];
+
+        // 2. THREE PRODUCT CATEGORY TABS
+        const CATEGORY_TABS = [
+            {
+                id: 'gold',
+                label: 'Lumivara Gold',
+                banner: 'Lumivara Gold — 8 Paket Resmi untuk Item Mall, Premium Membership & Gold Exchange.'
+            },
+            {
+                id: 'premium',
+                label: 'Premium Membership',
+                banner: 'Premium Membership — 5 Paket Durasi dengan +50% Carry Weight, Bonus EXP & Drop Rate.'
+            },
+            {
+                id: 'newuser',
+                label: 'New User & Starter Pack',
+                banner: 'New User & Starter Pack — Hanya 3 Paket Resmi (Batas Pembelian 1x Per Akun).'
+            }
+        ];
+
+        // 3. EXACT CATALOG DATA (16 OFFICIAL ITEMS)
+        const products = [
+            // Tab 1: Lumivara Gold (8 official packages)
+            { id: 'gold-260',   category: 'gold', categoryLabel: 'Lumivara Gold', title: '260 Gold',   subtitle: 'Paket Dasar Lumivara Gold', perks: ['Instan'], price: STORE_CONFIG.prices['gold-260'], badge: '', icon: 'coin' },
+            { id: 'gold-530',   category: 'gold', categoryLabel: 'Lumivara Gold', title: '530 Gold',   subtitle: '500 + 30 Bonus Gold', perks: ['+30 Bonus'], price: STORE_CONFIG.prices['gold-530'], badge: '', icon: 'coin' },
+            { id: 'gold-1100',  category: 'gold', categoryLabel: 'Lumivara Gold', title: '1.100 Gold', subtitle: '1.000 + 100 Bonus Gold', perks: ['+100 Bonus'], price: STORE_CONFIG.prices['gold-1100'], badge: 'POPULER', icon: 'pile' },
+            { id: 'gold-2300',  category: 'gold', categoryLabel: 'Lumivara Gold', title: '2.300 Gold', subtitle: '2.000 + 300 Bonus Gold', perks: ['+300 Bonus'], price: STORE_CONFIG.prices['gold-2300'], badge: '', icon: 'pile' },
+            { id: 'gold-4700',  category: 'gold', categoryLabel: 'Lumivara Gold', title: '4.700 Gold', subtitle: '4.000 + 700 Bonus Gold', perks: ['+700 Bonus'], price: STORE_CONFIG.prices['gold-4700'], badge: 'BEST VALUE', icon: 'pile' },
+            { id: 'gold-9000',  category: 'gold', categoryLabel: 'Lumivara Gold', title: '9.000 Gold', subtitle: '7.500 + 1.500 Bonus Gold', perks: ['+1.500 Bonus'], price: STORE_CONFIG.prices['gold-9000'], badge: '', icon: 'chest' },
+            { id: 'gold-19000', category: 'gold', categoryLabel: 'Lumivara Gold', title: '19.000 Gold', subtitle: '15.500 + 3.500 Bonus Gold', perks: ['+3.500 Bonus'], price: STORE_CONFIG.prices['gold-19000'], badge: '', icon: 'chest' },
+            { id: 'gold-40000', category: 'gold', categoryLabel: 'Lumivara Gold', title: '40.000 Gold', subtitle: '31.200 + 8.800 Bonus', perks: ['31.200 + 8.800 Bonus'], price: STORE_CONFIG.prices['gold-40000'], badge: 'MAX BONUS', icon: 'chest' },
+
+            // Tab 2: Premium Membership (5 duration packages)
+            { id: 'prem-30',  category: 'premium', categoryLabel: 'Premium Membership', title: 'Premium 30 Hari',  subtitle: '+50% Carry Weight, Bonus EXP & Drop Rate', perks: ['30 Hari', '+50% Carry Weight', 'Bonus EXP & Drop'], price: STORE_CONFIG.prices['prem-30'], badge: 'POPULER', icon: 'crown' },
+            { id: 'prem-60',  category: 'premium', categoryLabel: 'Premium Membership', title: 'Premium 60 Hari',  subtitle: '+50% Carry Weight, Bonus EXP & Drop Rate', perks: ['60 Hari', '+50% Carry Weight', 'Bonus EXP & Drop'], price: STORE_CONFIG.prices['prem-60'], badge: '', icon: 'crown' },
+            { id: 'prem-90',  category: 'premium', categoryLabel: 'Premium Membership', title: 'Premium 90 Hari',  subtitle: '+50% Carry Weight, Bonus EXP & Drop Rate', perks: ['90 Hari', '+50% Carry Weight', 'Bonus EXP & Drop'], price: STORE_CONFIG.prices['prem-90'], badge: 'HEMAT', icon: 'shield' },
+            { id: 'prem-180', category: 'premium', categoryLabel: 'Premium Membership', title: 'Premium 180 Hari', subtitle: '+50% Carry Weight, Bonus EXP & Drop Rate', perks: ['180 Hari', '+50% Carry Weight', 'VIP Benefit'], price: STORE_CONFIG.prices['prem-180'], badge: '', icon: 'shield' },
+            { id: 'prem-365', category: 'premium', categoryLabel: 'Premium Membership', title: 'Premium 365 Hari', subtitle: '+50% Carry Weight, Bonus EXP & Drop Rate', perks: ['365 Hari', '+50% Carry Weight', 'Full Year VIP'], price: STORE_CONFIG.prices['prem-365'], badge: 'BEST VALUE', icon: 'shield' },
+
+            // Tab 3: New User & Starter Pack (ONLY 3 packages)
+            { id: 'pack-launch-7',  category: 'newuser', categoryLabel: 'New User & Starter Pack', title: 'Launch Pack 7',  subtitle: 'Bundel 7 Hari Peluncuran • Buff & Item Harian', perks: ['1x Per Akun', 'Bundel 7 Hari'], price: STORE_CONFIG.prices['pack-launch-7'], badge: '1x Per Akun', icon: 'starter' },
+            { id: 'pack-launch-15', category: 'newuser', categoryLabel: 'New User & Starter Pack', title: 'Launch Pack 15', subtitle: 'Bundel 15 Hari Peluncuran • Item & Boost Ekstra', perks: ['1x Per Akun', 'Bundel 15 Hari'], price: STORE_CONFIG.prices['pack-launch-15'], badge: '1x Per Akun', icon: 'starter' },
+            { id: 'pack-starter',   category: 'newuser', categoryLabel: 'New User & Starter Pack', title: 'Starter Pack',   subtitle: 'Paket Pemula Petualang • Gear Awal & Potion', perks: ['1x Per Akun', 'Gear & Potion'], price: STORE_CONFIG.prices['pack-starter'], badge: '1x Per Akun', icon: 'starter' }
+        ];
+
+        // 4. PAYMENT METHODS
+        const PAYMENT_METHODS = [
+            { id: 'qris',    name: 'QRIS',            desc: 'All E-Wallet & Mobile Banking', adminFee: 0 },
+            { id: 'ewallet', name: 'E-Wallet',        desc: 'DANA / OVO / GoPay / ShopeePay', adminFee: 1000 },
+            { id: 'va',      name: 'Virtual Account', desc: 'BCA / BRI / BNI / Mandiri',      adminFee: 2500 },
+            { id: 'retail',  name: 'Minimarket',      desc: 'Alfamart / Indomaret',           adminFee: 2500 }
+        ];
+
+        // Transaction History (localStorage per pembeli)
+        let transactions = [];
+        try {
+            const savedTx = localStorage.getItem('lumivara_tx_history_v1');
+            if (savedTx) transactions = JSON.parse(savedTx);
+        } catch (e) {}
+
+        function saveTransactionsToStorage() {
+            try {
+                localStorage.setItem('lumivara_tx_history_v1', JSON.stringify(transactions));
+            } catch (e) {}
+        }
+
+        // Application State
+        let selectedRegion = REGIONS[0];
+        let activeTab = 'gold';
+        let selectedProduct = products[0];
+        let selectedPayment = PAYMENT_METHODS[0];
+        let appliedPromo = null;
+        let lastInvoiceMessage = '';
+
+        function formatIDR(num) {
+            return 'Rp ' + Math.round(num).toLocaleString('id-ID');
+        }
+
+        // Toast Notification
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            let style = 'border-amber-400/60 bg-[#111827] text-white';
+            if (type === 'success') style = 'border-emerald-400/60 bg-[#0d2620] text-emerald-100';
+            if (type === 'error') style = 'border-rose-500/60 bg-[#2a121b] text-rose-100';
+
+            toast.className = `pointer-events-auto px-4 py-3.5 rounded-2xl border-2 ${style} shadow-2xl backdrop-blur-md transition-all duration-300 opacity-0 translate-y-2 text-xs sm:text-sm font-medium leading-snug`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => toast.classList.remove('opacity-0', 'translate-y-2'));
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3600);
+        }
+
+        // Safe Clipboard Copy with Fallback
+        function copyPlainText(text, label = 'Teks') {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast(`${label} berhasil disalin ke clipboard!`, 'success');
+                }).catch(() => fallbackCopy(text, label));
+            } else {
+                fallbackCopy(text, label);
+            }
+        }
+
+        function fallbackCopy(text, label) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast(`${label} berhasil disalin ke clipboard!`, 'success');
+        }
+
+        // =====================================================================
+        // STEP 1: REGION PILLS & KONFIRMASI MANDIRI
+        // =====================================================================
+        function renderRegionPills() {
+            const grid = document.getElementById('region-pills-grid');
+            grid.innerHTML = REGIONS.map(reg => {
+                const active = selectedRegion && selectedRegion.code === reg.code;
+                return `
+                    <button 
+                        type="button"
+                        onclick="selectRegion('${reg.code}')"
+                        class="p-2.5 rounded-xl border-2 text-left transition-all cursor-pointer ${
+                            active
+                                ? 'border-amber-400 bg-amber-400/15 shadow-sm'
+                                : 'border-lumi-border bg-lumi-bg hover:border-blue-400/50'
+                        }"
+                    >
+                        <div class="flex items-center justify-between">
+                            <span class="font-pixel text-xs font-bold ${active ? 'text-amber-300' : 'text-white'}">${reg.code}</span>
+                            <span class="w-2 h-2 rounded-full ${active ? 'bg-emerald-400' : 'bg-slate-600'}"></span>
+                        </div>
+                        <p class="text-[10px] text-slate-400 truncate mt-0.5">${reg.name}</p>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectRegion(code) {
+            selectedRegion = REGIONS.find(r => r.code === code) || REGIONS[0];
+            renderRegionPills();
+            syncAccountPreview();
+        }
+
+        function isOrderValid() {
+            const uid = document.getElementById('account-input').value.trim();
+            const checked = document.getElementById('confirm-checkbox').checked;
+            return uid.length >= 2 && Boolean(selectedRegion) && Boolean(selectedProduct) && Boolean(selectedPayment) && checked;
+        }
+
+        function syncAccountPreview() {
+            const uid = document.getElementById('account-input').value.trim();
+            const checked = document.getElementById('confirm-checkbox').checked;
+
+            const previewUid = document.getElementById('preview-uid');
+            if (uid) {
+                previewUid.textContent = uid;
+                previewUid.className = 'font-mono font-bold text-sm text-white mt-0.5 block break-all';
+            } else {
+                previewUid.textContent = '(Belum diisi)';
+                previewUid.className = 'font-mono font-bold text-sm text-slate-400 mt-0.5 block break-all';
+            }
+
+            document.getElementById('preview-region').textContent = selectedRegion.full;
+
+            const sumUid = document.getElementById('sum-uid');
+            if (uid) {
+                sumUid.textContent = uid;
+                sumUid.className = 'font-mono font-bold text-white text-right break-all';
+            } else {
+                sumUid.textContent = 'Belum diisi';
+                sumUid.className = 'font-bold text-slate-400 text-right';
+            }
+
+            document.getElementById('sum-region').textContent = selectedRegion.full;
+
+            const sumConfirm = document.getElementById('sum-confirm');
+            if (checked && uid.length >= 2) {
+                sumConfirm.textContent = '✓ Terkonfirmasi';
+                sumConfirm.className = 'text-[11px] font-bold text-emerald-400';
+            } else {
+                sumConfirm.textContent = 'Belum dicentang';
+                sumConfirm.className = 'text-[11px] font-bold text-amber-400';
+            }
+
+            renderSocialCheckoutButtons();
+        }
+
+        // =====================================================================
+        // STEP 2: PIXEL SVG ICONS, CATEGORY TABS & PACKAGES
+        // =====================================================================
+        function getPixelIcon(type) {
+            switch (type) {
+                case 'coin':
+                    return `
+                        <svg class="w-11 h-11 drop-shadow-[0_4px_8px_rgba(245,158,11,0.35)]" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                            <rect x="5" y="2" width="6" height="1" fill="#fef08a"/>
+                            <rect x="3" y="3" width="10" height="2" fill="#fde047"/>
+                            <rect x="2" y="5" width="12" height="6" fill="#facc15"/>
+                            <rect x="3" y="11" width="10" height="2" fill="#eab308"/>
+                            <rect x="5" y="13" width="6" height="1" fill="#ca8a04"/>
+                            <rect x="6" y="5" width="4" height="6" fill="#fef9c3"/>
+                            <rect x="7" y="6" width="2" height="4" fill="#eab308"/>
+                        </svg>`;
+                case 'pile':
+                    return `
+                        <svg class="w-11 h-11 drop-shadow-[0_4px_10px_rgba(245,158,11,0.45)]" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                            <rect x="7" y="2" width="6" height="1" fill="#fef08a"/>
+                            <rect x="6" y="3" width="8" height="5" fill="#eab308"/>
+                            <rect x="4" y="6" width="6" height="1" fill="#fef08a"/>
+                            <rect x="2" y="7" width="10" height="6" fill="#facc15"/>
+                            <rect x="4" y="13" width="6" height="1" fill="#b45309"/>
+                            <rect x="5" y="8" width="4" height="4" fill="#fef9c3"/>
+                        </svg>`;
+                case 'chest':
+                    return `
+                        <svg class="w-11 h-11 drop-shadow-[0_4px_12px_rgba(245,158,11,0.5)]" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                            <rect x="2" y="4" width="12" height="3" fill="#b45309"/>
+                            <rect x="2" y="4" width="2" height="9" fill="#fbbf24"/>
+                            <rect x="12" y="4" width="2" height="9" fill="#fbbf24"/>
+                            <rect x="4" y="6" width="8" height="2" fill="#fde047"/>
+                            <rect x="2" y="8" width="12" height="5" fill="#78350f"/>
+                            <rect x="7" y="7" width="2" height="3" fill="#fef9c3"/>
+                        </svg>`;
+                case 'crown':
+                    return `
+                        <svg class="w-11 h-11 drop-shadow-[0_4px_10px_rgba(59,130,246,0.45)]" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                            <rect x="2" y="4" width="2" height="3" fill="#fde047"/>
+                            <rect x="7" y="2" width="2" height="5" fill="#fef08a"/>
+                            <rect x="12" y="4" width="2" height="3" fill="#fde047"/>
+                            <rect x="2" y="7" width="12" height="5" fill="#f59e0b"/>
+                            <rect x="2" y="11" width="12" height="2" fill="#b45309"/>
+                            <rect x="4" y="8" width="2" height="2" fill="#3b82f6"/>
+                            <rect x="7" y="8" width="2" height="2" fill="#10b981"/>
+                            <rect x="10" y="8" width="2" height="2" fill="#3b82f6"/>
+                        </svg>`;
+                case 'shield':
+                    return `
+                        <svg class="w-11 h-11 drop-shadow-[0_4px_12px_rgba(59,130,246,0.5)]" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                            <rect x="3" y="1" width="10" height="1" fill="#fde047"/>
+                            <rect x="2" y="2" width="12" height="7" fill="#3b82f6"/>
+                            <rect x="3" y="9" width="10" height="2" fill="#2563eb"/>
+                            <rect x="4" y="11" width="8" height="2" fill="#1d4ed8"/>
+                            <rect x="6" y="13" width="4" height="1" fill="#1e40af"/>
+                            <rect x="7" y="4" width="2" height="6" fill="#fef08a"/>
+                            <rect x="5" y="6" width="6" height="2" fill="#fef08a"/>
+                        </svg>`;
+                case 'starter':
+                default:
+                    return `
+                        <svg class="w-11 h-11 drop-shadow-[0_4px_10px_rgba(16,185,129,0.45)]" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                            <rect x="4" y="2" width="3" height="2" fill="#fbbf24"/>
+                            <rect x="9" y="2" width="3" height="2" fill="#fbbf24"/>
+                            <rect x="2" y="4" width="12" height="3" fill="#10b981"/>
+                            <rect x="3" y="7" width="10" height="7" fill="#059669"/>
+                            <rect x="7" y="4" width="2" height="10" fill="#fbbf24"/>
+                            <rect x="3" y="9" width="10" height="2" fill="#f59e0b"/>
+                        </svg>`;
+            }
+        }
+
+        function renderCategoryTabs() {
+            const container = document.getElementById('category-tabs');
+            container.innerHTML = CATEGORY_TABS.map(tab => {
+                const isActive = activeTab === tab.id;
+                return `
+                    <button 
+                        type="button"
+                        onclick="selectTab('${tab.id}')"
+                        class="px-4 py-3 rounded-xl border-2 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                            isActive
+                                ? 'border-amber-400 bg-amber-400 text-slate-950 shadow'
+                                : 'border-lumi-border bg-lumi-bg hover:bg-lumi-card text-slate-300'
+                        }"
+                    >
+                        ${tab.label}
+                    </button>
+                `;
+            }).join('');
+
+            const tabObj = CATEGORY_TABS.find(t => t.id === activeTab) || CATEGORY_TABS[0];
+            document.getElementById('category-banner').textContent = tabObj.banner;
+        }
+
+        function selectTab(tabId) {
+            activeTab = tabId;
+            renderCategoryTabs();
+            renderPackages();
+        }
+
+        function renderPackages() {
+            const grid = document.getElementById('package-grid');
+            const filtered = products.filter(p => p.category === activeTab);
+
+            grid.innerHTML = filtered.map(item => {
+                const isSelected = selectedProduct && selectedProduct.id === item.id;
+                const badgeGradient = item.category === 'newuser'
+                    ? 'from-emerald-400 to-teal-500 text-slate-950'
+                    : item.category === 'premium'
+                        ? 'from-blue-500 to-indigo-500 text-white'
+                        : 'from-amber-400 to-amber-500 text-slate-950';
+
+                return `
+                    <div 
+                        onclick="selectProduct('${item.id}')"
+                        class="relative rounded-2xl border-2 p-4 flex flex-col justify-between gap-3 transition-all cursor-pointer group ${
+                            isSelected
+                                ? 'border-amber-400 bg-gradient-to-b from-amber-400/15 to-lumi-card shadow-pixel-selected'
+                                : 'border-lumi-border bg-lumi-card hover:bg-lumi-cardHover hover:border-amber-400/50'
+                        }"
+                    >
+                        ${item.badge ? `
+                            <span class="absolute -top-2.5 right-3 px-2 py-0.5 rounded bg-gradient-to-r ${badgeGradient} font-pixel text-[9px] font-bold shadow">
+                                ${item.badge}
+                            </span>
+                        ` : ''}
+
+                        <div class="space-y-2.5 pt-1">
+                            <div class="flex items-center gap-3">
+                                <div class="transform group-hover:scale-110 transition-transform shrink-0">
+                                    ${getPixelIcon(item.icon)}
+                                </div>
+                                <div class="min-w-0">
+                                    <span class="text-[10px] font-bold uppercase tracking-wider ${
+                                        item.category === 'premium' ? 'text-blue-400' : item.category === 'newuser' ? 'text-emerald-400' : 'text-amber-300/80'
+                                    }">${item.categoryLabel}</span>
+                                    <h4 class="font-bold text-white text-sm sm:text-base leading-tight">${item.title}</h4>
+                                </div>
+                            </div>
+
+                            <p class="text-[11px] text-slate-300 leading-snug">${item.subtitle}</p>
+
+                            <div class="flex flex-wrap gap-1">
+                                ${item.perks.map(pk => `
+                                    <span class="px-2 py-0.5 rounded bg-lumi-bg/90 border border-lumi-border text-[10px] text-slate-300">${pk}</span>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="pt-2.5 border-t border-lumi-border/80 flex items-center justify-between">
+                            <span class="font-extrabold text-sm text-amber-300">${formatIDR(item.price)}</span>
+                            <span class="w-5 h-5 rounded-full border ${isSelected ? 'border-amber-400 bg-amber-400 text-slate-950' : 'border-slate-600'} flex items-center justify-center text-[11px] font-extrabold">
+                                ${isSelected ? '✓' : ''}
+                            </span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function selectProduct(id) {
+            selectedProduct = products.find(p => p.id === id) || products[0];
+            renderPackages();
+            renderPaymentMethods();
+            updateOrderSummary();
+        }
+
+        // =====================================================================
+        // STEP 3 & 4: PRICING, PROMO & PAYMENT CARDS
+        // =====================================================================
+        function getDiscount(subtotal) {
+            if (!appliedPromo || subtotal <= 0) return 0;
+            if (appliedPromo.type === 'flat') return appliedPromo.value;
+            if (appliedPromo.type === 'percent') {
+                return Math.min(Math.round((subtotal * appliedPromo.value) / 100), appliedPromo.max);
+            }
+            return 0;
+        }
+
+        function computeFinalPrice(paymentObj = selectedPayment) {
+            const subtotal = selectedProduct ? selectedProduct.price : 0;
+            const discount = getDiscount(subtotal);
+            const adminFee = paymentObj ? paymentObj.adminFee : 0;
+            const total = Math.max(1000, subtotal - discount + adminFee);
+            return { subtotal, discount, adminFee, total };
+        }
+
+        function renderPaymentMethods() {
+            const grid = document.getElementById('payment-methods-grid');
+            grid.innerHTML = PAYMENT_METHODS.map(pm => {
+                const isSelected = selectedPayment && selectedPayment.id === pm.id;
+                const { total } = computeFinalPrice(pm);
+                return `
+                    <div 
+                        onclick="selectPaymentMethod('${pm.id}')"
+                        class="p-4 rounded-2xl border-2 transition-all cursor-pointer flex items-center justify-between gap-3 ${
+                            isSelected
+                                ? 'border-amber-400 bg-amber-400/12 shadow-sm'
+                                : 'border-lumi-border bg-lumi-bg hover:border-blue-400/50'
+                        }"
+                    >
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <p class="font-bold text-white text-sm">${pm.name}</p>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-bold ${
+                                    pm.adminFee === 0
+                                        ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/30'
+                                        : 'bg-slate-800 text-slate-300 border border-slate-700'
+                                }">
+                                    ${pm.adminFee === 0 ? 'Admin Rp 0' : 'Admin ' + formatIDR(pm.adminFee)}
+                                </span>
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-1 truncate">${pm.desc}</p>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <p class="font-extrabold text-sm sm:text-base text-amber-300">${formatIDR(total)}</p>
+                            <p class="text-[10px] text-slate-400">Total Bayar</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function selectPaymentMethod(id) {
+            selectedPayment = PAYMENT_METHODS.find(m => m.id === id) || PAYMENT_METHODS[0];
+            renderPaymentMethods();
+            updateOrderSummary();
+        }
+
+        function renderQuickPromoButtons() {
+            const wrap = document.getElementById('quick-promo-buttons');
+            const list = Object.values(STORE_CONFIG.promos || {});
+            wrap.innerHTML = list.map((p, idx) => {
+                const colorClass = idx === 0
+                    ? 'bg-amber-400/15 hover:bg-amber-400/25 border-amber-400/40 text-amber-300'
+                    : 'bg-emerald-500/15 hover:bg-emerald-500/25 border-emerald-400/40 text-emerald-300';
+                return `
+                    <button 
+                        type="button"
+                        onclick="useQuickPromo('${p.code}')"
+                        class="px-3 py-1.5 rounded-lg border text-[11px] font-bold transition-colors cursor-pointer ${colorClass}"
+                    >
+                        ${p.badgeLabel}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function useQuickPromo(code) {
+            document.getElementById('promo-code-input').value = code;
+            applyPromo();
+        }
+
+        function applyPromo() {
+            const code = document.getElementById('promo-code-input').value.trim().toUpperCase();
+            const statusText = document.getElementById('promo-status-text');
+
+            if (!code) {
+                showToast('Masukkan kode promo terlebih dahulu.', 'error');
+                return;
+            }
+
+            const foundPromo = STORE_CONFIG.promos ? STORE_CONFIG.promos[code] : null;
+            if (foundPromo) {
+                appliedPromo = foundPromo;
+                statusText.innerHTML = `<span class="text-emerald-400 font-semibold">✓ ${foundPromo.activeText}</span>`;
+                showToast(`Kode promo ${foundPromo.code} berhasil diterapkan!`, 'success');
+            } else {
+                appliedPromo = null;
+                statusText.innerHTML = '<span class="text-rose-400">Kode promo tidak valid. Gunakan LUMIVARA atau NEWUSER.</span>';
+                showToast('Kode promo tidak ditemukan.', 'error');
+            }
+
+            renderPaymentMethods();
+            updateOrderSummary();
+        }
+
+        function updateOrderSummary() {
+            const { subtotal, discount, adminFee, total } = computeFinalPrice(selectedPayment);
+
+            document.getElementById('sum-item').textContent = selectedProduct.title;
+            document.getElementById('sum-subtotal').textContent = formatIDR(subtotal);
+            document.getElementById('sum-payment').textContent = selectedPayment.name;
+            document.getElementById('sum-admin').textContent = formatIDR(adminFee);
+
+            const discRow = document.getElementById('sum-discount-row');
+            if (discount > 0) {
+                discRow.classList.remove('hidden');
+                document.getElementById('sum-discount').textContent = `-${formatIDR(discount)}`;
+            } else {
+                discRow.classList.add('hidden');
+            }
+
+            document.getElementById('sum-total').textContent = formatIDR(total);
+
+            // Sync Mobile Bottom Bar
+            document.getElementById('mob-item-label').textContent = `${selectedProduct.title} • ${selectedPayment.name}`;
+            document.getElementById('mob-total-label').textContent = formatIDR(total);
+
+            const mobDisc = document.getElementById('mob-disc-badge');
+            if (discount > 0) {
+                mobDisc.textContent = `Hemat ${formatIDR(discount)}`;
+                mobDisc.classList.remove('hidden');
+            } else {
+                mobDisc.classList.add('hidden');
+            }
+        }
+
+        // =====================================================================
+        // SOCIAL MEDIA REDIRECT BUTTONS & BRAND SVGs
+        // =====================================================================
+        function getBrandSVG(platform) {
+            if (platform === 'whatsapp') {
+                return `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2.546 20.2c-.151.512.323.987.835.836l3.032-.892A9.956 9.956 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>`;
+            }
+            if (platform === 'telegram') {
+                return `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.35-.49.96-.75 3.78-1.65 6.31-2.74 7.58-3.27 3.61-1.51 4.35-1.77 4.84-1.78.11 0 .35.03.5.16.13.1.17.24.18.34.02.06.02.21 0 .32z"/></svg>`;
+            }
+            return `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>`;
+        }
+
+        function renderSocialCheckoutButtons() {
+            const valid = isOrderValid();
+            const deskWrap = document.getElementById('desktop-social-buttons');
+            const mobWrap = document.getElementById('mobile-social-buttons');
+            const hint = document.getElementById('checkout-status-hint');
+
+            const channels = [];
+            if (STORE_CONFIG.contacts.whatsapp.enabled) {
+                channels.push({ id: 'whatsapp', label: 'Order via WhatsApp', short: 'WA', bg: 'bg-[#25D366] hover:bg-[#20bd5a] text-slate-950' });
+            }
+            if (STORE_CONFIG.contacts.telegram.enabled) {
+                channels.push({ id: 'telegram', label: 'Order via Telegram', short: 'TG', bg: 'bg-[#229ED9] hover:bg-[#1d8cc2] text-white' });
+            }
+            if (STORE_CONFIG.contacts.discord.enabled) {
+                channels.push({ id: 'discord', label: 'Order via Discord', short: 'Discord', bg: 'bg-[#5865F2] hover:bg-[#4752c4] text-white' });
+            }
+
+            if (channels.length === 0) {
+                deskWrap.innerHTML = `<p class="text-xs text-rose-400 text-center py-2">Saluran pemesanan sedang tidak tersedia sementara.</p>`;
+                mobWrap.innerHTML = '';
+                return;
+            }
+
+            deskWrap.innerHTML = channels.map(ch => `
+                <button 
+                    type="button"
+                    onclick="processSocialCheckout('${ch.id}')"
+                    class="w-full py-3.5 px-4 rounded-xl font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all ${
+                        valid
+                            ? `${ch.bg} shadow-lg cursor-pointer transform active:translate-y-0.5`
+                            : 'bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed'
+                    }"
+                >
+                    ${getBrandSVG(ch.id)}
+                    <span>${ch.label}</span>
+                </button>
+            `).join('');
+
+            mobWrap.innerHTML = channels.map(ch => `
+                <button 
+                    type="button"
+                    onclick="processSocialCheckout('${ch.id}')"
+                    class="px-3 py-2.5 rounded-xl font-extrabold text-xs flex items-center gap-1.5 transition-all ${
+                        valid
+                            ? `${ch.bg} shadow cursor-pointer`
+                            : 'bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed'
+                    }"
+                >
+                    ${getBrandSVG(ch.id)}
+                    <span>${ch.short}</span>
+                </button>
+            `).join('');
+
+            if (valid) {
+                hint.innerHTML = '<span class="text-emerald-400 font-semibold">✓ Data siap • Pilih saluran admin di atas</span>';
+            } else {
+                const uid = document.getElementById('account-input').value.trim();
+                hint.textContent = uid.length < 2
+                    ? 'Isi Character Name / User ID pada Langkah 1 terlebih dahulu.'
+                    : 'Centang kotak konfirmasi data akun pada Langkah 1 untuk mengaktifkan tombol order.';
+            }
+        }
+
+        function buildOrderMessage(invoiceId, uid, regionFull, productObj, paymentObj, promoObj, totals) {
+            const lines = [
+                `Halo Admin Lumivara Top-Up! Saya ingin melakukan pemesanan:`,
+                ``,
+                `• Invoice: ${invoiceId}`,
+                `• Character / User ID: ${uid}`,
+                `• Server Region: ${regionFull}`,
+                `• Kategori: ${productObj.categoryLabel}`,
+                `• Paket Item: ${productObj.title}`,
+                `• Metode Pembayaran: ${paymentObj.name}`
+            ];
+            if (promoObj && totals.discount > 0) {
+                lines.push(`• Kode Promo: ${promoObj.code} (-${formatIDR(totals.discount)})`);
+            }
+            lines.push(`• Total Tagihan: ${formatIDR(totals.total)}`);
+            lines.push(``);
+            lines.push(`Mohon diproses ya Admin, terima kasih!`);
+            return lines.join('\n');
+        }
+
+        function processSocialCheckout(platform) {
+            const uid = document.getElementById('account-input').value.trim();
+            const checked = document.getElementById('confirm-checkbox').checked;
+
+            if (uid.length < 2) {
+                showToast('Masukkan Character Name / User ID pada Langkah 1 terlebih dahulu!', 'error');
+                document.getElementById('account-input').focus();
+                return;
+            }
+            if (!checked) {
+                showToast('Centang kotak konfirmasi data akun pada Langkah 1 terlebih dahulu!', 'error');
+                document.getElementById('confirm-checkbox').focus();
+                return;
+            }
+
+            const totals = computeFinalPrice(selectedPayment);
+            const randNum = Math.floor(1000 + Math.random() * 9000);
+            const invoiceId = `INV-LMV-2026${randNum}`;
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) +
+                            ', ' + now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
+
+            const message = buildOrderMessage(
+                invoiceId,
+                uid,
+                selectedRegion.full,
+                selectedProduct,
+                selectedPayment,
+                appliedPromo,
+                totals
+            );
+            lastInvoiceMessage = message;
+
+            const encoded = encodeURIComponent(message);
+            let targetUrl = '';
+            let platformName = '';
+
+            if (platform === 'whatsapp') {
+                const cleanWa = (STORE_CONFIG.contacts.whatsapp.number || '').replace(/[^0-9]/g, '');
+                targetUrl = `https://wa.me/${cleanWa}?text=${encoded}`;
+                platformName = 'WhatsApp Admin';
+            } else if (platform === 'telegram') {
+                const cleanTg = (STORE_CONFIG.contacts.telegram.username || '').replace(/^@/, '').trim();
+                targetUrl = `https://t.me/${cleanTg}?text=${encoded}`;
+                platformName = 'Telegram Admin';
+            } else if (platform === 'discord') {
+                targetUrl = (STORE_CONFIG.contacts.discord.url || '').trim();
+                platformName = 'Discord Admin';
+                copyPlainText(message, 'Format pesanan otomatis');
+                showToast('Format pesanan disalin! Silakan Paste (Tempel) di chat Discord Admin.', 'success');
+            }
+
+            // Save order to localStorage history
+            const txRecord = {
+                invoice: invoiceId,
+                uid: uid,
+                region: selectedRegion.full,
+                category: selectedProduct.categoryLabel,
+                itemTitle: selectedProduct.title,
+                paymentName: selectedPayment.name,
+                discount: totals.discount,
+                total: totals.total,
+                channel: platformName,
+                status: 'Diteruskan ke ' + platformName,
+                date: dateStr
+            };
+            transactions.unshift(txRecord);
+            saveTransactionsToStorage();
+
+            // Populate & open Invoice Confirmation Modal
+            document.getElementById('inv-platform-badge').textContent = `ORDER VIA ${platformName.toUpperCase()}`;
+            document.getElementById('modal-inv-id').textContent = invoiceId;
+            document.getElementById('modal-inv-uid').textContent = uid;
+            document.getElementById('modal-inv-region').textContent = selectedRegion.full;
+            document.getElementById('modal-inv-item').textContent = selectedProduct.title;
+            document.getElementById('modal-inv-pay').textContent = selectedPayment.name;
+            document.getElementById('modal-inv-total').textContent = formatIDR(totals.total);
+            document.getElementById('modal-inv-message').textContent = message;
+
+            const reopenBtn = document.getElementById('modal-reopen-link');
+            reopenBtn.href = targetUrl;
+            reopenBtn.querySelector('span').textContent = `Buka ${platformName}`;
+
+            if (platform === 'discord') {
+                document.getElementById('inv-helper-desc').textContent =
+                    'Format pesanan otomatis sudah disalin ke clipboard! Tinggal tempel (Paste) di server/DM Discord Admin.';
+            } else {
+                document.getElementById('inv-helper-desc').textContent =
+                    `Pesanan telah disimpan dengan ID ${invoiceId} dan diarahkan ke ${platformName}.`;
+            }
+
+            document.getElementById('invoice-modal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+
+            // Launch social media target in new tab
+            window.open(targetUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        function copyFormattedInvoiceMessage() {
+            if (lastInvoiceMessage) {
+                copyPlainText(lastInvoiceMessage, 'Format pesan order');
+            }
+        }
+
+        function closeInvoiceModal() {
+            document.getElementById('invoice-modal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        // =====================================================================
+        // MODAL CEK TRANSAKSI & RIWAYAT
+        // =====================================================================
+        function openTrackModal() {
+            document.getElementById('track-result-box').classList.add('hidden');
+            document.getElementById('track-input').value = '';
+            renderTransactionHistoryList();
+            document.getElementById('track-modal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeTrackModal() {
+            document.getElementById('track-modal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        function renderTransactionHistoryList() {
+            const container = document.getElementById('track-history-list');
+            if (transactions.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-500 text-center py-4 bg-lumi-bg rounded-xl border border-lumi-border">Belum ada riwayat transaksi tersimpan.</p>`;
+                return;
+            }
+
+            container.innerHTML = transactions.slice(0, 12).map(tx => `
+                <div 
+                    onclick="inspectTransaction('${tx.invoice}')"
+                    class="p-3.5 rounded-2xl bg-lumi-bg hover:bg-lumi-card border border-lumi-border flex items-center justify-between gap-3 cursor-pointer transition-colors"
+                >
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="font-mono font-bold text-xs text-amber-300">${tx.invoice}</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+                                ${tx.status}
+                            </span>
+                        </div>
+                        <p class="text-xs font-bold text-white truncate mt-1">${tx.itemTitle} — ${tx.uid} (${tx.region.split(' ')[0]})</p>
+                        <p class="text-[10px] text-slate-400">${tx.date}</p>
+                    </div>
+                    <span class="font-extrabold text-xs sm:text-sm text-amber-300 shrink-0">${formatIDR(tx.total)}</span>
+                </div>
+            `).join('');
+        }
+
+        function inspectTransaction(invId) {
+            document.getElementById('track-input').value = invId;
+            searchTransaction();
+        }
+
+        function searchTransaction() {
+            const q = document.getElementById('track-input').value.trim().toUpperCase();
+            const box = document.getElementById('track-result-box');
+
+            if (!q) {
+                showToast('Masukkan nomor invoice terlebih dahulu.', 'error');
+                return;
+            }
+
+            const found = transactions.find(t => t.invoice.toUpperCase() === q);
+            box.classList.remove('hidden');
+
+            if (!found) {
+                box.innerHTML = `
+                    <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/40 text-center space-y-1">
+                        <p class="text-sm font-bold text-rose-300">Invoice "${q}" Tidak Ditemukan</p>
+                        <p class="text-xs text-slate-400">Pastikan nomor invoice yang dimasukkan sudah benar.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            box.innerHTML = `
+                <div class="p-4 rounded-2xl bg-lumi-bg border border-emerald-500/40 space-y-2 text-xs sm:text-sm">
+                    <div class="flex justify-between items-center pb-2 border-b border-lumi-border">
+                        <span class="font-mono font-bold text-amber-300">${found.invoice}</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300">${found.status}</span>
+                    </div>
+                    <div class="flex justify-between"><span class="text-slate-400">Character / ID</span><span class="font-mono font-bold text-white">${found.uid}</span></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Server Region</span><span class="text-blue-300">${found.region}</span></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Paket Item</span><span class="font-bold text-amber-300">${found.itemTitle}</span></div>
+                    <div class="flex justify-between"><span class="text-slate-400">Metode Bayar</span><span class="text-slate-200">${found.paymentName}</span></div>
+                    <div class="flex justify-between pt-2 border-t border-lumi-border"><span class="text-slate-400">Total Tagihan</span><span class="font-extrabold text-amber-300">${formatIDR(found.total)}</span></div>
+                </div>
+            `;
+        }
+
+        function clearTransactionHistory() {
+            transactions = [];
+            saveTransactionsToStorage();
+            renderTransactionHistoryList();
+            document.getElementById('track-result-box').classList.add('hidden');
+            showToast('Riwayat transaksi lokal berhasil dibersihkan.', 'info');
+        }
+
+        // Guide Modal
+        function openGuideModal() {
+            document.getElementById('guide-modal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeGuideModal() {
+            document.getElementById('guide-modal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        // Initial Render
+        window.addEventListener('DOMContentLoaded', () => {
+            renderRegionPills();
+            renderCategoryTabs();
+            renderPackages();
+            renderPaymentMethods();
+            renderQuickPromoButtons();
+            syncAccountPreview();
+            updateOrderSummary();
+        });
+    </script>
+</body>
+</html>
