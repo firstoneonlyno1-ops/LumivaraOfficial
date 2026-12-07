@@ -7,12 +7,12 @@ window.STORE_CONFIG = {
   contacts: {
     whatsapp: {
       enabled: true,
-      number: "6281234567890", // Ganti dengan nomor WA admin Anda (awalan 62, tanpa + atau spasi)
+      number: "6289515401521", // Ganti dengan nomor WA admin Anda (awalan 62, tanpa + atau spasi)
       label: "Lanjut via WhatsApp"
     },
     telegram: {
       enabled: true,
-      username: "admin_lumivara", // Ganti dengan username Telegram admin Anda (tanpa @)
+      username: "w98c6", // Ganti dengan username Telegram admin Anda (tanpa @)
       label: "Lanjut via Telegram"
     }
   },
@@ -32,8 +32,8 @@ window.STORE_CONFIG = {
 
     // --- Lumivara Silver ---
     "silver-1m": 11000,
-    "silver-5m": 50000,
-    "silver-10m": 99000,
+    "silver-5m": 55000,
+    "silver-10m": 110000,
 
     // --- Premium Membership (30 - 365 Hari) ---
     "prem-30": 236000,
