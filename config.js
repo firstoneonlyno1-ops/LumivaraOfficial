@@ -7,12 +7,12 @@ window.STORE_CONFIG = {
   contacts: {
     whatsapp: {
       enabled: true,
-      number: "6289515401521", // Ganti dengan nomor WA admin Anda (awalan 62, tanpa + atau spasi)
+      number: "6289650310918", // Ganti dengan nomor WA admin Anda (awalan 62, tanpa + atau spasi)
       label: "Lanjut via WhatsApp"
     },
     telegram: {
       enabled: true,
-      username: "w98c6", // Ganti dengan username Telegram admin Anda (tanpa @)
+      username: "lumivaraonline", // Ganti dengan username Telegram admin Anda (tanpa @)
       label: "Lanjut via Telegram"
     }
   },
