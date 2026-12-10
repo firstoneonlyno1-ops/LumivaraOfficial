@@ -32,8 +32,8 @@ window.STORE_CONFIG = {
 
     // --- Lumivara Silver ---
     "silver-1m": 17000,
-    "silver-5m": 85000,
-    "silver-10m": 170000,
+    "silver-5m": 80000,
+    "silver-10m": 150000,
 
     // --- Premium Membership (30 - 365 Hari) ---
     "prem-30": 245000,
@@ -68,8 +68,8 @@ window.STORE_CONFIG = {
       active: true,
       type: "percent",
       value: 5,
-      maxDiscount: 8500,
-      minPurchase: 170000
+      maxDiscount: 7500,
+      minPurchase: 150000
     }
   }
 };
