@@ -1,75 +1,94 @@
+/**
+ * KONFIGURASI TOKO — LUMIVARA TOP-UP (lumivaraonline.shop)
+ * Semua pengaturan harga dasar tetap menggunakan RUPIAH (IDR) agar mudah dikelola.
+ * Sistem akan otomatis mengonversi ke mata uang pilihan pembeli berdasarkan nilai tukar (rateFromIdr).
+ */
 window.STORE_CONFIG = {
-  // 1. IDENTITAS TOKO
   storeName: "LUMIVARA TOP-UP",
   tagline: "Classic 2D Pixel-Art Fantasy MMORPG Top-Up",
 
-  // 2. KONTAK ADMIN TUJUAN CHECKOUT (Hanya WhatsApp & Telegram)
+  // Pengaturan Kontak Admin (WhatsApp & Telegram)
   contacts: {
     whatsapp: {
       enabled: true,
-      number: "6289650310918", // Ganti dengan nomor WA admin Anda (awalan 62, tanpa + atau spasi)
-      label: "Lanjut via WhatsApp"
+      number: "6281234567890", // Ganti dengan nomor WhatsApp Anda (format internasional tanpa + atau 0)
+      labelId: "Lanjut via WhatsApp",
+      labelEn: "Continue via WhatsApp"
     },
     telegram: {
       enabled: true,
-      username: "lumivaraonline", // Ganti dengan username Telegram admin Anda (tanpa @)
-      label: "Lanjut via Telegram"
+      username: "admin_lumivara", // Ganti dengan username Telegram Anda (tanpa @)
+      labelId: "Lanjut via Telegram",
+      labelEn: "Continue via Telegram"
     }
   },
 
-  // 3. DAFTAR HARGA PAKET (Dalam Rupiah, angka saja tanpa titik)
-  // Harga default berbasis konversi THB resmi Lumivara Online -> IDR + tarif Silver
+  // Pengaturan Mata Uang & Kurs Konversi dari IDR (1 unit mata uang asing = berapa Rupiah)
+  defaultCurrency: "IDR",
+  currencies: {
+    IDR: { symbol: "Rp", name: "Indonesian Rupiah", rateFromIdr: 1, decimals: 0 },
+    USD: { symbol: "$", name: "US Dollar", rateFromIdr: 16200, decimals: 2 },
+    SGD: { symbol: "S$", name: "Singapore Dollar", rateFromIdr: 12000, decimals: 2 },
+    MYR: { symbol: "RM", name: "Malaysian Ringgit", rateFromIdr: 3650, decimals: 2 },
+    EUR: { symbol: "€", name: "Euro", rateFromIdr: 17500, decimals: 2 },
+    AUD: { symbol: "A$", name: "Australian Dollar", rateFromIdr: 10500, decimals: 2 },
+    PHP: { symbol: "₱", name: "Philippine Peso", rateFromIdr: 280, decimals: 2 },
+    THB: { symbol: "฿", name: "Thai Baht", rateFromIdr: 470, decimals: 2 }
+  },
+
+  // Daftar Harga Paket (TETAP DALAM RUPIAH / IDR)
   prices: {
-    // --- Lumivara Gold ---
-    "gold-260": 28000,
-    "gold-530": 55000,
-    "gold-1100": 109000,
-    "gold-2300": 218000,
-    "gold-4700": 435000,
-    "gold-9000": 814000,
-    "gold-19000": 1628000,
-    "gold-40000": 3255000,
+    // Lumivara Gold
+    "gold-260": 27000,
+    "gold-530": 54000,
+    "gold-1100": 108000,
+    "gold-2300": 217000,
+    "gold-4700": 434000,
+    "gold-9000": 813000,
+    "gold-19000": 1627000,
+    "gold-40000": 3254000,
 
-    // --- Lumivara Silver ---
-    "silver-1m": 17000,
-    "silver-5m": 80000,
-    "silver-10m": 150000,
+    // Lumivara Silver
+    "silver-1m": 11000,
+    "silver-5m": 50000,
+    "silver-10m": 99000,
 
-    // --- Premium Membership (30 - 365 Hari) ---
-    "prem-30": 245000,
+    // Premium Membership
+    "prem-30": 236000,
     "prem-60": 462000,
     "prem-90": 633000,
     "prem-180": 1113000,
     "prem-365": 1952000,
 
-    // --- New User & Starter Pack (Hanya 3 Paket) ---
+    // New User & Starter Pack
     "starter-pack": 17000,
     "launch-7": 50000,
     "launch-15": 83000
   },
 
-  // 4. BIAYA ADMIN METODE PEMBAYARAN (Dalam Rupiah)
+  // Biaya Admin per Metode Pembayaran (TETAP DALAM RUPIAH / IDR)
   paymentFees: {
-    qris: 1000,
-    ewallet: 3000,
-    va: 3000,
-    minimarket: 5000
+    qris: 0,
+    ewallet: 1500,
+    va: 3500,
+    minimarket: 2500,
+    paypal_intl: 5000
   },
 
-  // 5. KODE PROMO AKTIF
+  // Pengaturan Kode Promo (TETAP DALAM RUPIAH / IDR)
   promos: {
     "LUMIVARA": {
       active: true,
-      type: "fixed",
+      type: "fixed", // Potongan nominal tetap (Rp 3.000)
       value: 3000,
-      minPurchase: 109000
+      minPurchase: 25000
     },
-   "NEWUSER": {
+    "NEWUSER": {
       active: true,
-      type: "percent",
-      value: 5,
-      maxDiscount: 7500,
-      minPurchase: 150000
+      type: "percent", // Potongan persentase (10%, maksimal Rp 15.000)
+      value: 10,
+      maxDiscount: 15000,
+      minPurchase: 17000
     }
   }
 };
