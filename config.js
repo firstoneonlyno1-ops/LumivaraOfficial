@@ -11,7 +11,7 @@ window.STORE_CONFIG = {
   contacts: {
     whatsapp: {
       enabled: true,
-      number: "62889515401521", // Ganti dengan nomor WhatsApp Anda (format internasional tanpa + atau 0)
+      number: "6289515401521", // Ganti dengan nomor WhatsApp Anda (format internasional tanpa + atau 0)
       labelId: "Lanjut via WhatsApp",
       labelEn: "Continue via WhatsApp"
     },
