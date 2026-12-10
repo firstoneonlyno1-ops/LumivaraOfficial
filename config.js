@@ -31,9 +31,9 @@ window.STORE_CONFIG = {
     "gold-40000": 3254000,
 
     // --- Lumivara Silver ---
-    "silver-1m": 15000,
-    "silver-5m": 75000,
-    "silver-10m": 150000,
+    "silver-1m": 17000,
+    "silver-5m": 85000,
+    "silver-10m": 170000,
 
     // --- Premium Membership (30 - 365 Hari) ---
     "prem-30": 236000,
@@ -50,26 +50,31 @@ window.STORE_CONFIG = {
 
   // 4. BIAYA ADMIN METODE PEMBAYARAN (Dalam Rupiah)
   paymentFees: {
-    qris: 0,
-    ewallet: 1500,
-    va: 3500,
-    minimarket: 2500
+    qris: 1000,
+    ewallet: 3000,
+    va: 3000,
+    minimarket: 5000
   },
 
   // 5. KODE PROMO AKTIF
   promos: {
-    "LUMIVARA": {
+    "GOLDMURAH": {
       active: true,
       type: "fixed",
       value: 3000,
-      minPurchase: 25000
+      minPurchase: 108000
     },
-    "NEWUSER": {
+    "SILVERMURAH": {
       active: true,
-      type: "percent",
-      value: 10,
-      maxDiscount: 15000,
-      minPurchase: 17000
+      type: "fixed",
+      value: 4500,
+      minPurchase: 170000
+    },
+    "PACKMURAH": {
+      active: true,
+      type: "fixed",
+      value: 1500,
+      minPurchase: 83000
     }
   }
 };
