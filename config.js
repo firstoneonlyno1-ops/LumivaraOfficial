@@ -21,14 +21,14 @@ window.STORE_CONFIG = {
   // Harga default berbasis konversi THB resmi Lumivara Online -> IDR + tarif Silver
   prices: {
     // --- Lumivara Gold ---
-    "gold-260": 27000,
-    "gold-530": 54000,
-    "gold-1100": 108000,
-    "gold-2300": 217000,
-    "gold-4700": 434000,
-    "gold-9000": 813000,
-    "gold-19000": 1627000,
-    "gold-40000": 3254000,
+    "gold-260": 28000,
+    "gold-530": 55000,
+    "gold-1100": 109000,
+    "gold-2300": 218000,
+    "gold-4700": 435000,
+    "gold-9000": 814000,
+    "gold-19000": 1628000,
+    "gold-40000": 3255000,
 
     // --- Lumivara Silver ---
     "silver-1m": 17000,
@@ -36,7 +36,7 @@ window.STORE_CONFIG = {
     "silver-10m": 170000,
 
     // --- Premium Membership (30 - 365 Hari) ---
-    "prem-30": 236000,
+    "prem-30": 245000,
     "prem-60": 462000,
     "prem-90": 633000,
     "prem-180": 1113000,
@@ -62,7 +62,7 @@ window.STORE_CONFIG = {
       active: true,
       type: "fixed",
       value: 3000,
-      minPurchase: 108000
+      minPurchase: 109000
     },
    "NEWUSER": {
       active: true,
