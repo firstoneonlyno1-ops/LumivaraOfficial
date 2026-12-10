@@ -66,8 +66,9 @@ window.STORE_CONFIG = {
     },
    "NEWUSER": {
       active: true,
-      type: "fixed",
-      value: 5000,
+      type: "percent",
+      value: 5,
+      maxDiscount: 8500,
       minPurchase: 170000
     }
   }
