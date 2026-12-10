@@ -11,13 +11,13 @@ window.STORE_CONFIG = {
   contacts: {
     whatsapp: {
       enabled: true,
-      number: "6281234567890", // Ganti dengan nomor WhatsApp Anda (format internasional tanpa + atau 0)
+      number: "62889515401521", // Ganti dengan nomor WhatsApp Anda (format internasional tanpa + atau 0)
       labelId: "Lanjut via WhatsApp",
       labelEn: "Continue via WhatsApp"
     },
     telegram: {
       enabled: true,
-      username: "admin_lumivara", // Ganti dengan username Telegram Anda (tanpa @)
+      username: "lumivaraonline", // Ganti dengan username Telegram Anda (tanpa @)
       labelId: "Lanjut via Telegram",
       labelEn: "Continue via Telegram"
     }
@@ -49,9 +49,9 @@ window.STORE_CONFIG = {
     "gold-40000": 3254000,
 
     // Lumivara Silver
-    "silver-1m": 11000,
-    "silver-5m": 50000,
-    "silver-10m": 99000,
+    "silver-1m": 17000,
+    "silver-5m": 80000,
+    "silver-10m": 150000,
 
     // Premium Membership
     "prem-30": 236000,
@@ -68,7 +68,7 @@ window.STORE_CONFIG = {
 
   // Biaya Admin per Metode Pembayaran (TETAP DALAM RUPIAH / IDR)
   paymentFees: {
-    qris: 0,
+    qris: 500,
     ewallet: 1500,
     va: 3500,
     minimarket: 2500,
@@ -81,14 +81,14 @@ window.STORE_CONFIG = {
       active: true,
       type: "fixed", // Potongan nominal tetap (Rp 3.000)
       value: 3000,
-      minPurchase: 25000
+      minPurchase: 80000
     },
     "NEWUSER": {
       active: true,
       type: "percent", // Potongan persentase (10%, maksimal Rp 15.000)
-      value: 10,
-      maxDiscount: 15000,
-      minPurchase: 17000
+      value: 5,
+      maxDiscount: 5400,
+      minPurchase: 108000
     }
   }
 };
