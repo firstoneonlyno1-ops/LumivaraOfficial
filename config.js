@@ -58,23 +58,17 @@ window.STORE_CONFIG = {
 
   // 5. KODE PROMO AKTIF
   promos: {
-    "GOLDMURAH": {
+    "LUMIVARA": {
       active: true,
       type: "fixed",
       value: 3000,
       minPurchase: 108000
     },
-    "SILVERMURAH": {
+   "NEWUSER": {
       active: true,
       type: "fixed",
-      value: 4500,
+      value: 5000,
       minPurchase: 170000
-    },
-    "PACKMURAH": {
-      active: true,
-      type: "fixed",
-      value: 1500,
-      minPurchase: 83000
     }
   }
 };
