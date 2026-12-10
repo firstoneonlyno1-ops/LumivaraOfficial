@@ -39,36 +39,36 @@ window.STORE_CONFIG = {
   // Daftar Harga Paket (TETAP DALAM RUPIAH / IDR)
   prices: {
     // Lumivara Gold
-    "gold-260": 27000,
-    "gold-530": 54000,
-    "gold-1100": 108000,
-    "gold-2300": 217000,
-    "gold-4700": 434000,
-    "gold-9000": 813000,
-    "gold-19000": 1627000,
-    "gold-40000": 3254000,
+    "gold-260": 28200,
+    "gold-530": 56400,
+    "gold-1100": 112800,
+    "gold-2300": 225600,
+    "gold-4700": 451200,
+    "gold-9000": 846000,
+    "gold-19000": 1692000,
+    "gold-40000": 3384000,
 
     // Lumivara Silver
-    "silver-1m": 17000,
-    "silver-5m": 80000,
-    "silver-10m": 150000,
+    "silver-1m": 15100,
+    "silver-5m": 75300,
+    "silver-10m": 150600,
 
     // Premium Membership
-    "prem-30": 236000,
-    "prem-60": 462000,
-    "prem-90": 633000,
-    "prem-180": 1113000,
-    "prem-365": 1952000,
+    "prem-30": 271200,
+    "prem-60": 542300,
+    "prem-90": 759200,
+    "prem-180": 1410000,
+    "prem-365": 2603100,
 
     // New User & Starter Pack
-    "starter-pack": 17000,
-    "launch-7": 50000,
-    "launch-15": 83000
+    "starter-pack": 24900,
+    "launch-7": 74800,
+    "launch-15": 124700
   },
 
   // Biaya Admin per Metode Pembayaran (TETAP DALAM RUPIAH / IDR)
   paymentFees: {
-    qris: 500,
+    qris: 0,
     ewallet: 1500,
     va: 3500,
     minimarket: 2500,
@@ -81,14 +81,14 @@ window.STORE_CONFIG = {
       active: true,
       type: "fixed", // Potongan nominal tetap (Rp 3.000)
       value: 3000,
-      minPurchase: 80000
+      minPurchase: 74800
     },
     "NEWUSER": {
       active: true,
       type: "percent", // Potongan persentase (10%, maksimal Rp 15.000)
       value: 5,
-      maxDiscount: 5400,
-      minPurchase: 108000
+      maxDiscount: 6235,
+      minPurchase: 124700
     }
   }
 };
