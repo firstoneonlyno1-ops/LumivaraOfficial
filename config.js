@@ -33,15 +33,15 @@ window.STORE_CONFIG = {
     EUR: { symbol: "€", name: "Euro", rateFromIdr: 17500, decimals: 2 },
     AUD: { symbol: "A$", name: "Australian Dollar", rateFromIdr: 10500, decimals: 2 },
     PHP: { symbol: "₱", name: "Philippine Peso", rateFromIdr: 280, decimals: 2 },
-    THB: { symbol: "฿", name: "Thai Baht", rateFromIdr: 542, decimals: 2 }
+    THB: { symbol: "฿", name: "Thai Baht", rateFromIdr: 470, decimals: 2 } // <-- Ubah kurs 1 THB ke IDR di sini
   },
 
-  // Pengaturan Kurs Otomatis Gold Exchange (1 Gold = 8.500 Silver, Margin 25%)
+  // Pengaturan Kurs Otomatis Gold Exchange (Cukup ubah silverPerGold / marginPercent di sini)
   goldExchange: {
     enabled: true,
     officialGold260Thb: 50,
-    silverPerGold: 9000,
-    marginPercent: 25,
+    silverPerGold: 8500,   // <-- Ubah kurs 1 Gold = berapa Silver di sini
+    marginPercent: 25,     // <-- Ubah persentase keuntungan di sini
     roundToNearest: 100,
     goldEquivalent: {
       "gold-260": 260,
