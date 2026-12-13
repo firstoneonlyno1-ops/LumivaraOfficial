@@ -23,7 +23,7 @@ window.STORE_CONFIG = {
     titleEn: "Welcome to Lumivara Top-Up!",
     messageId: "Top-Up Lumivara Gold, Silver, Premium Membership & Starter Pack 100% Legal tanpa login akun. Gunakan kode voucher LUMIVARA atau NEWUSER untuk potongan harga langsung!",
     messageEn: "100% Legal Top-Up for Lumivara Gold, Silver, Premium Membership & Starter Packs with zero account login. Use promo code LUMIVARA or NEWUSER for an instant discount!",
-    promoCode: "LUMIVARA",
+    promoCode: "NEWUSER",
     buttonId: "Mulai Top-Up Sekarang",
     buttonEn: "Start Top-Up Now"
   },
