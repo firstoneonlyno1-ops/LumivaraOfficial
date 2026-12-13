@@ -36,34 +36,66 @@ window.STORE_CONFIG = {
     THB: { symbol: "฿", name: "Thai Baht", rateFromIdr: 470, decimals: 2 }
   },
 
-  // Daftar Harga Paket (TETAP DALAM RUPIAH / IDR)
+  // Pengaturan Kurs Otomatis Gold Exchange (1 Gold = 8.500 Silver, Margin 25%)
+  goldExchange: {
+    enabled: true,
+    officialGold260Thb: 50,
+    silverPerGold: 8500,
+    marginPercent: 25,
+    roundToNearest: 100,
+    goldEquivalent: {
+      "gold-260": 260,
+      "gold-530": 520,
+      "gold-1100": 1040,
+      "gold-2300": 2080,
+      "gold-4700": 4160,
+      "gold-9000": 7800,
+      "gold-19000": 15600,
+      "gold-40000": 31200,
+      "prem-30": 2500,
+      "prem-60": 5000,
+      "prem-90": 7000,
+      "prem-180": 13000,
+      "prem-365": 24000,
+      "starter-pack": 230,
+      "launch-7": 690,
+      "launch-15": 1150
+    },
+    silverAmount: {
+      "silver-1m": 1000000,
+      "silver-5m": 5000000,
+      "silver-10m": 10000000
+    }
+  },
+
+  // Daftar Harga Paket (TETAP DALAM RUPIAH / IDR — Margin 25% & 1 Gold = 8.500 Silver)
   prices: {
     // Lumivara Gold
-    "gold-260": 28200,
-    "gold-530": 56400,
-    "gold-1100": 112800,
-    "gold-2300": 225600,
-    "gold-4700": 451200,
-    "gold-9000": 846000,
-    "gold-19000": 1692000,
-    "gold-40000": 3384000,
+    "gold-260": 29400,
+    "gold-530": 58800,
+    "gold-1100": 117500,
+    "gold-2300": 235000,
+    "gold-4700": 470000,
+    "gold-9000": 881300,
+    "gold-19000": 1762500,
+    "gold-40000": 3525000,
 
-    // Lumivara Silver
-    "silver-1m": 15100,
-    "silver-5m": 75300,
-    "silver-10m": 150600,
+    // Lumivara Silver (1 Gold = 8.500 Silver, Margin 25%)
+    "silver-1m": 13300,
+    "silver-5m": 66500,
+    "silver-10m": 132900,
 
     // Premium Membership
-    "prem-30": 271200,
-    "prem-60": 542300,
-    "prem-90": 759200,
-    "prem-180": 1410000,
-    "prem-365": 2603100,
+    "prem-30": 282500,
+    "prem-60": 565000,
+    "prem-90": 790900,
+    "prem-180": 1468800,
+    "prem-365": 2711600,
 
     // New User & Starter Pack
-    "starter-pack": 24900,
-    "launch-7": 74800,
-    "launch-15": 124700
+    "starter-pack": 26000,
+    "launch-7": 78000,
+    "launch-15": 129900
   },
 
   // Biaya Admin per Metode Pembayaran (TETAP DALAM RUPIAH / IDR)
@@ -81,14 +113,14 @@ window.STORE_CONFIG = {
       active: true,
       type: "fixed", // Potongan nominal tetap (Rp 3.000)
       value: 3000,
-      minPurchase: 74800
+      minPurchase: 78000
     },
     "NEWUSER": {
       active: true,
-      type: "percent", // Potongan persentase (10%, maksimal Rp 15.000)
+      type: "percent", // Potongan persentase (5%, maksimal Rp 6.500)
       value: 5,
-      maxDiscount: 6235,
-      minPurchase: 124700
+      maxDiscount: 6500,
+      minPurchase: 129900
     }
   }
 };
