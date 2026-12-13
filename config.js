@@ -109,6 +109,6 @@ window.STORE_CONFIG = {
   // Kode Promo & Diskon
   promos: {
     "LUMIVARA": { active: true, type: "fixed", value: 3000, minPurchase: 78000 },
-    "NEWUSER": { active: true, type: "percent", value: 5, maxDiscount: 500000, minPurchase: 129900 }
+    "NEWUSER": { active: true, type: "percent", value: 5, maxDiscount: 1000000, minPurchase: 129900 }
   }
 };
