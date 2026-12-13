@@ -40,7 +40,7 @@ window.STORE_CONFIG = {
   goldExchange: {
     enabled: true,
     officialGold260Thb: 50,
-    silverPerGold: 8500,   // <-- Ubah kurs 1 Gold = berapa Silver di sini
+    silverPerGold: 8150,   // <-- Ubah kurs 1 Gold = berapa Silver di sini
     marginPercent: 25,     // <-- Ubah persentase keuntungan di sini
     roundToNearest: 100,
     goldEquivalent: {
