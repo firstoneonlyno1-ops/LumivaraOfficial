@@ -7,13 +7,12 @@ window.STORE_CONFIG = {
   // Kosongkan [] jika hanya ingin menampilkan pesanan asli dari browser pengunjung
   recentOrders: [
     { account: "Asmodian", region: "SEA", itemName: "1.100 Gold", paymentName: "QRIS", timeLabel: "Hari ini" },
-    { account: "ipankehek", region: "SEA", itemName: "Launch Pck 7", paymentName: "QRIS", timeLabel: "Hari ini" },
+    { account: "ipankehek", region: "SEA", itemName: "Launch Pack 7", paymentName: "QRIS", timeLabel: "Hari ini" },
     { account: "Gurez", region: "SEA", itemName: "1.100 Gold", paymentName: "QRIS", timeLabel: "Hari ini" }
   ],
     
     // Contoh format (hapus tanda // di depan jika ingin mengaktifkan):
     // { account: "ArthurPendragon", region: "SEA", itemName: "1.100 Gold", paymentName: "QRIS", timeLabel: "Hari ini" },
-  ],
 
   // Pengaturan Kontak Admin (WhatsApp & Telegram)
   contacts: {
