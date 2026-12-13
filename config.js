@@ -33,7 +33,7 @@ window.STORE_CONFIG = {
     EUR: { symbol: "€", name: "Euro", rateFromIdr: 17500, decimals: 2 },
     AUD: { symbol: "A$", name: "Australian Dollar", rateFromIdr: 10500, decimals: 2 },
     PHP: { symbol: "₱", name: "Philippine Peso", rateFromIdr: 280, decimals: 2 },
-    THB: { symbol: "฿", name: "Thai Baht", rateFromIdr: 470, decimals: 2 } // <-- Ubah kurs 1 THB ke IDR di sini
+    THB: { symbol: "฿", name: "Thai Baht", rateFromIdr: 542, decimals: 2 } // <-- Ubah kurs 1 THB ke IDR di sini
   },
 
   // Pengaturan Kurs Otomatis Gold Exchange (Cukup ubah silverPerGold / marginPercent di sini)
@@ -113,14 +113,14 @@ window.STORE_CONFIG = {
       active: true,
       type: "fixed", // Potongan nominal tetap (Rp 3.000)
       value: 3000,
-      minPurchase: 78000
+      minPurchase: 66500
     },
     "NEWUSER": {
       active: true,
       type: "percent", // Potongan persentase (5%, maksimal Rp 6.500)
       value: 5,
-      maxDiscount: 6500,
-      minPurchase: 129900
+      maxDiscount: 5875,
+      minPurchase: 117500
     }
   }
 };
