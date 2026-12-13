@@ -1,30 +1,32 @@
-/**
- * KONFIGURASI TOKO — LUMIVARA TOP-UP (lumivaraonline.shop)
- * Semua pengaturan harga dasar tetap menggunakan RUPIAH (IDR) agar mudah dikelola.
- * Sistem akan otomatis mengonversi ke mata uang pilihan pembeli berdasarkan nilai tukar (rateFromIdr).
- */
 window.STORE_CONFIG = {
   storeName: "LUMIVARA TOP-UP",
   tagline: "Classic 2D Pixel-Art Fantasy MMORPG Top-Up",
+  defaultCurrency: "IDR",
+
+  // Daftar Transaksi Asli Terbaru (Isi manual dari riwayat WA/Telegram Anda agar tampil di Live Ticker)
+  // Kosongkan [] jika hanya ingin menampilkan pesanan asli dari browser pengunjung
+  recentOrders: [
+    // Contoh format (hapus tanda // di depan jika ingin mengaktifkan):
+    // { account: "ArthurPendragon", region: "SEA", itemName: "1.100 Gold", paymentName: "QRIS", timeLabel: "Hari ini" },
+  ],
 
   // Pengaturan Kontak Admin (WhatsApp & Telegram)
   contacts: {
     whatsapp: {
       enabled: true,
-      number: "6289515401521", // Ganti dengan nomor WhatsApp Anda (format internasional tanpa + atau 0)
+      number: "6289515401521",
       labelId: "Lanjut via WhatsApp",
       labelEn: "Continue via WhatsApp"
     },
     telegram: {
       enabled: true,
-      username: "lumivaraonline", // Ganti dengan username Telegram Anda (tanpa @)
+      username: "lumivaraonline",
       labelId: "Lanjut via Telegram",
       labelEn: "Continue via Telegram"
     }
   },
 
-  // Pengaturan Mata Uang & Kurs Konversi dari IDR (1 unit mata uang asing = berapa Rupiah)
-  defaultCurrency: "IDR",
+  // Pengaturan Kurs & Mata Uang Global (Basis: Rupiah / IDR)
   currencies: {
     IDR: { symbol: "Rp", name: "Indonesian Rupiah", rateFromIdr: 1, decimals: 0 },
     USD: { symbol: "$", name: "US Dollar", rateFromIdr: 16200, decimals: 2 },
@@ -33,16 +35,16 @@ window.STORE_CONFIG = {
     EUR: { symbol: "€", name: "Euro", rateFromIdr: 17500, decimals: 2 },
     AUD: { symbol: "A$", name: "Australian Dollar", rateFromIdr: 10500, decimals: 2 },
     PHP: { symbol: "₱", name: "Philippine Peso", rateFromIdr: 280, decimals: 2 },
-    THB: { symbol: "฿", name: "Thai Baht", rateFromIdr: 542, decimals: 2 } // <-- Ubah kurs 1 THB ke IDR di sini
+    THB: { symbol: "฿", name: "Thai Baht", rateFromIdr: 470, decimals: 2 } // <-- Ubah 470 sesuai kurs THB ke IDR
   },
 
-  // Pengaturan Kurs Otomatis Gold Exchange (Cukup ubah silverPerGold / marginPercent di sini)
+  // Kalkulasi Harga Otomatis (Kurs Resmi 260 Gold = 50 THB + Gold Exchange + Margin 25%)
   goldExchange: {
     enabled: true,
     officialGold260Thb: 50,
-    silverPerGold: 8150,   // <-- Ubah kurs 1 Gold = berapa Silver di sini
-    marginPercent: 25,     // <-- Ubah persentase keuntungan di sini
-    roundToNearest: 100,
+    silverPerGold: 8500, // <-- Cukup ganti angka ini saat kurs Silver per 1 Gold berubah
+    marginPercent: 25,   // <-- Margin keuntungan Anda (25%)
+    roundToNearest: 100, // Pembulatan harga ke atas per Rp 100
     goldEquivalent: {
       "gold-260": 260,
       "gold-530": 520,
@@ -68,9 +70,8 @@ window.STORE_CONFIG = {
     }
   },
 
-  // Daftar Harga Paket (TETAP DALAM RUPIAH / IDR — Margin 25% & 1 Gold = 8.500 Silver)
+  // Harga Cadangan (Dipakai jika goldExchange.enabled diubah menjadi false)
   prices: {
-    // Lumivara Gold
     "gold-260": 29400,
     "gold-530": 58800,
     "gold-1100": 117500,
@@ -79,26 +80,20 @@ window.STORE_CONFIG = {
     "gold-9000": 881300,
     "gold-19000": 1762500,
     "gold-40000": 3525000,
-
-    // Lumivara Silver (1 Gold = 8.500 Silver, Margin 25%)
     "silver-1m": 13300,
     "silver-5m": 66500,
     "silver-10m": 132900,
-
-    // Premium Membership
     "prem-30": 282500,
     "prem-60": 565000,
     "prem-90": 790900,
     "prem-180": 1468800,
     "prem-365": 2711600,
-
-    // New User & Starter Pack
     "starter-pack": 26000,
     "launch-7": 78000,
     "launch-15": 129900
   },
 
-  // Biaya Admin per Metode Pembayaran (TETAP DALAM RUPIAH / IDR)
+  // Biaya Admin Metode Pembayaran (dalam Rupiah)
   paymentFees: {
     qris: 0,
     ewallet: 1500,
@@ -107,20 +102,9 @@ window.STORE_CONFIG = {
     paypal_intl: 5000
   },
 
-  // Pengaturan Kode Promo (TETAP DALAM RUPIAH / IDR)
+  // Kode Promo & Diskon
   promos: {
-    "LUMIVARA": {
-      active: true,
-      type: "fixed", // Potongan nominal tetap (Rp 3.000)
-      value: 3000,
-      minPurchase: 66500
-    },
-    "NEWUSER": {
-      active: true,
-      type: "percent", // Potongan persentase (5%, maksimal Rp 6.500)
-      value: 5,
-      maxDiscount: 5875,
-      minPurchase: 117500
-    }
+    "LUMIVARA": { active: true, type: "fixed", value: 3000, minPurchase: 78000 },
+    "NEWUSER": { active: true, type: "percent", value: 5, maxDiscount: 6500, minPurchase: 129900 }
   }
 };
