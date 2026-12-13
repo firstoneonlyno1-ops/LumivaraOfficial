@@ -690,6 +690,36 @@
     </div>
   </div>
 
+  <!-- WELCOME ANNOUNCEMENT POPUP -->
+  <div id="welcomePopupModal" role="dialog" aria-modal="true" aria-labelledby="welcomePopupTitle" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl rpg-panel rpg-corner p-5 sm:p-6">
+      <div class="flex items-center justify-between pb-3 border-b border-amber-500/25">
+        <span id="welcomePopupBadge" class="font-pixel text-[10px] text-amber-400 uppercase tracking-wider">PENGUMUMAN RESMI</span>
+        <button type="button" onclick="closeWelcomePopup()" aria-label="Tutup pengumuman" class="w-8 h-8 rounded-lg bg-night-800 hover:bg-night-700 text-slate-300 hover:text-white flex items-center justify-center border border-night-700 transition cursor-pointer">
+          &#10005;
+        </button>
+      </div>
+      <h3 id="welcomePopupTitle" class="font-fantasy text-base sm:text-lg font-bold text-white mt-3.5">
+        Selamat Datang di Lumivara Top-Up!
+      </h3>
+      <p id="welcomePopupMessage" class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed"></p>
+
+      <div id="welcomePopupPromoBox" class="mt-4 p-3 rounded-xl bg-night-950/90 border border-amber-400/35 flex items-center justify-between gap-2">
+        <div>
+          <p class="text-[10px] text-slate-400 uppercase tracking-wider">Kode Voucher Aktif</p>
+          <p id="welcomePopupPromoCode" class="font-pixel text-sm text-amber-300 mt-0.5">LUMIVARA</p>
+        </div>
+        <button type="button" onclick="claimWelcomePromo()" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-xs font-bold text-amber-300 transition cursor-pointer">
+          Pakai Kode
+        </button>
+      </div>
+
+      <button type="button" id="welcomePopupBtn" onclick="closeWelcomePopup()" class="mt-5 w-full py-2.5 rounded-xl rpg-btn-gold text-night-950 font-extrabold text-xs sm:text-sm cursor-pointer">
+        Mulai Top-Up Sekarang
+      </button>
+    </div>
+  </div>
+
   <!-- FOOTER -->
   <footer class="border-t border-amber-500/20 bg-night-950 py-6 text-center text-xs text-slate-500">
     <div class="max-w-7xl mx-auto px-4 space-y-1.5">
@@ -818,6 +848,18 @@
       storeName: "LUMIVARA TOP-UP",
       tagline: "Classic 2D Pixel-Art Fantasy MMORPG Top-Up",
       defaultCurrency: "IDR",
+      welcomePopup: {
+        enabled: true,
+        badgeId: "PENGUMUMAN RESMI",
+        badgeEn: "OFFICIAL ANNOUNCEMENT",
+        titleId: "Selamat Datang di Lumivara Top-Up!",
+        titleEn: "Welcome to Lumivara Top-Up!",
+        messageId: "Top-Up Lumivara Gold, Silver, Premium Membership & Starter Pack 100% Legal tanpa login akun. Gunakan kode voucher LUMIVARA atau NEWUSER untuk potongan harga langsung!",
+        messageEn: "100% Legal Top-Up for Lumivara Gold, Silver, Premium Membership & Starter Packs with zero account login. Use promo code LUMIVARA or NEWUSER for an instant discount!",
+        promoCode: "LUMIVARA",
+        buttonId: "Mulai Top-Up Sekarang",
+        buttonEn: "Start Top-Up Now"
+      },
       currencies: {
         IDR: { symbol: "Rp", name: "Indonesian Rupiah", rateFromIdr: 1, decimals: 0 },
         USD: { symbol: "$", name: "US Dollar", rateFromIdr: 16200, decimals: 2 },
@@ -879,6 +921,7 @@
       storeName: EXTERNAL_CFG.storeName || DEFAULT_STORE_CONFIG.storeName,
       tagline: EXTERNAL_CFG.tagline || DEFAULT_STORE_CONFIG.tagline,
       recentOrders: Array.isArray(EXTERNAL_CFG.recentOrders) ? EXTERNAL_CFG.recentOrders : [],
+      welcomePopup: { ...DEFAULT_STORE_CONFIG.welcomePopup, ...(EXTERNAL_CFG.welcomePopup || {}) },
       defaultCurrency: EXTERNAL_CFG.defaultCurrency || DEFAULT_STORE_CONFIG.defaultCurrency,
       currencies: MERGED_CURRENCIES,
       contacts: {
@@ -1462,7 +1505,7 @@
     }
 
     /**
-     * KALKULASI HARGA PAKET OTOMATIS DARI KURS THB & GOLD EXCHANGE (1 GOLD = 8500 SILVER, MARGIN 25%)
+     * KALKULASI HARGA PAKET OTOMATIS DARI KURS THB & GOLD EXCHANGE
      */
     function getItemPriceIdr(itemId) {
       const exCfg = STORE_CONFIG.goldExchange;
@@ -1552,10 +1595,10 @@
       }
 
       renderItems();
+      if (state.appliedPromoCode) applyPromo();
       renderPayments();
       updateSummary();
       updateLiveCalculator(false);
-      if (state.appliedPromoCode) applyPromo();
     }
 
     function changeLanguage(newLang) {
@@ -1565,11 +1608,11 @@
       applyTranslations();
       renderCategories();
       renderItems();
+      if (state.appliedPromoCode) applyPromo();
       renderPayments();
       updateSummary();
       updateLiveCalculator(false);
       renderLiveTickerItems();
-      if (state.appliedPromoCode) applyPromo();
     }
 
     function applyTranslations() {
@@ -1812,6 +1855,7 @@
       if (firstInCat) state.selectedItemId = firstInCat.id;
       renderCategories();
       renderItems();
+      if (state.appliedPromoCode) applyPromo();
       renderPayments();
       updateSummary();
     }
@@ -1820,6 +1864,7 @@
       state.isCustomCalcActive = false;
       state.selectedItemId = itemId;
       renderItems();
+      if (state.appliedPromoCode) applyPromo();
       renderPayments();
       updateSummary();
     }
@@ -2111,6 +2156,39 @@
       else closeModal("helpModal");
     }
 
+    function initWelcomePopup() {
+      const wp = STORE_CONFIG.welcomePopup;
+      if (!wp || !wp.enabled) return;
+
+      const isId = state.lang === "id" || state.lang === "ms";
+      document.getElementById("welcomePopupBadge").textContent = isId ? (wp.badgeId || "PENGUMUMAN RESMI") : (wp.badgeEn || "OFFICIAL ANNOUNCEMENT");
+      document.getElementById("welcomePopupTitle").textContent = isId ? (wp.titleId || "Selamat Datang!") : (wp.titleEn || "Welcome!");
+      document.getElementById("welcomePopupMessage").textContent = isId ? (wp.messageId || "") : (wp.messageEn || "");
+      document.getElementById("welcomePopupBtn").textContent = isId ? (wp.buttonId || "Mulai Top-Up") : (wp.buttonEn || "Start Top-Up");
+
+      const promoBox = document.getElementById("welcomePopupPromoBox");
+      if (wp.promoCode && STORE_CONFIG.promos[wp.promoCode] && STORE_CONFIG.promos[wp.promoCode].active) {
+        promoBox.classList.remove("hidden");
+        document.getElementById("welcomePopupPromoCode").textContent = wp.promoCode;
+      } else {
+        promoBox.classList.add("hidden");
+      }
+
+      openModal("welcomePopupModal");
+    }
+
+    function closeWelcomePopup() {
+      closeModal("welcomePopupModal");
+    }
+
+    function claimWelcomePromo() {
+      const wp = STORE_CONFIG.welcomePopup;
+      if (wp && wp.promoCode) {
+        quickPromo(wp.promoCode);
+      }
+      closeWelcomePopup();
+    }
+
     function scrollToCalculator() {
       const el = document.getElementById("calc-section");
       if (el) {
@@ -2170,6 +2248,7 @@
       if (syncToSummary) {
         state.isCustomCalcActive = true;
         renderItems();
+        if (state.appliedPromoCode) applyPromo();
         renderPayments();
         updateSummary();
       }
@@ -2178,6 +2257,7 @@
     function orderCustomCalculated() {
       state.isCustomCalcActive = true;
       renderItems();
+      if (state.appliedPromoCode) applyPromo();
       renderPayments();
       updateSummary();
       proceedToCheckout();
@@ -2248,14 +2328,15 @@
       updateSummary();
       updateLiveCalculator(false);
       renderLiveTickerItems();
+      initWelcomePopup();
 
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
-          ["checkoutModal", "historyModal", "helpModal"].forEach(closeModal);
+          ["checkoutModal", "historyModal", "helpModal", "welcomePopupModal"].forEach(closeModal);
         }
       });
 
-      ["checkoutModal", "historyModal", "helpModal"].forEach((modalId) => {
+      ["checkoutModal", "historyModal", "helpModal", "welcomePopupModal"].forEach((modalId) => {
         const modalEl = document.getElementById(modalId);
         if (modalEl) {
           modalEl.addEventListener("click", (e) => {

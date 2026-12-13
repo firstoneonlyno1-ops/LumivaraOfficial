@@ -14,6 +14,20 @@ window.STORE_CONFIG = {
     // Contoh format (hapus tanda // di depan jika ingin mengaktifkan):
     // { account: "ArthurPendragon", region: "SEA", itemName: "1.100 Gold", paymentName: "QRIS", timeLabel: "Hari ini" },
 
+  // Pengaturan Popup Notifikasi Saat Website Dibuka
+  welcomePopup: {
+    enabled: true,
+    badgeId: "PENGUMUMAN RESMI",
+    badgeEn: "OFFICIAL ANNOUNCEMENT",
+    titleId: "Selamat Datang di Lumivara Top-Up!",
+    titleEn: "Welcome to Lumivara Top-Up!",
+    messageId: "Top-Up Lumivara Gold, Silver, Premium Membership & Starter Pack 100% Legal tanpa login akun. Gunakan kode voucher LUMIVARA atau NEWUSER untuk potongan harga langsung!",
+    messageEn: "100% Legal Top-Up for Lumivara Gold, Silver, Premium Membership & Starter Packs with zero account login. Use promo code LUMIVARA or NEWUSER for an instant discount!",
+    promoCode: "LUMIVARA",
+    buttonId: "Mulai Top-Up Sekarang",
+    buttonEn: "Start Top-Up Now"
+  },
+
   // Pengaturan Kontak Admin (WhatsApp & Telegram)
   contacts: {
     whatsapp: {
