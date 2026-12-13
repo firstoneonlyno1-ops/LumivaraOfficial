@@ -6,6 +6,11 @@ window.STORE_CONFIG = {
   // Daftar Transaksi Asli Terbaru (Isi manual dari riwayat WA/Telegram Anda agar tampil di Live Ticker)
   // Kosongkan [] jika hanya ingin menampilkan pesanan asli dari browser pengunjung
   recentOrders: [
+    { account: "Asmodian", region: "SEA", itemName: "1.100 Gold", paymentName: "QRIS", timeLabel: "Hari ini" },
+    { account: "ipankehek", region: "SEA", itemName: "Launch Pck 7", paymentName: "QRIS", timeLabel: "Hari ini" },
+    { account: "Gurez", region: "SEA", itemName: "1.100 Gold", paymentName: "QRIS", timeLabel: "Hari ini" }
+  ],
+    
     // Contoh format (hapus tanda // di depan jika ingin mengaktifkan):
     // { account: "ArthurPendragon", region: "SEA", itemName: "1.100 Gold", paymentName: "QRIS", timeLabel: "Hari ini" },
   ],
@@ -35,15 +40,15 @@ window.STORE_CONFIG = {
     EUR: { symbol: "€", name: "Euro", rateFromIdr: 17500, decimals: 2 },
     AUD: { symbol: "A$", name: "Australian Dollar", rateFromIdr: 10500, decimals: 2 },
     PHP: { symbol: "₱", name: "Philippine Peso", rateFromIdr: 280, decimals: 2 },
-    THB: { symbol: "฿", name: "Thai Baht", rateFromIdr: 470, decimals: 2 } // <-- Ubah 470 sesuai kurs THB ke IDR
+    THB: { symbol: "฿", name: "Thai Baht", rateFromIdr: 542, decimals: 2 } // <-- Ubah 470 sesuai kurs THB ke IDR
   },
 
   // Kalkulasi Harga Otomatis (Kurs Resmi 260 Gold = 50 THB + Gold Exchange + Margin 25%)
   goldExchange: {
     enabled: true,
     officialGold260Thb: 50,
-    silverPerGold: 8500, // <-- Cukup ganti angka ini saat kurs Silver per 1 Gold berubah
-    marginPercent: 25,   // <-- Margin keuntungan Anda (25%)
+    silverPerGold: 8150, // <-- Cukup ganti angka ini saat kurs Silver per 1 Gold berubah
+    marginPercent: 20,   // <-- Margin keuntungan Anda (25%)
     roundToNearest: 100, // Pembulatan harga ke atas per Rp 100
     goldEquivalent: {
       "gold-260": 260,
