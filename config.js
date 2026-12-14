@@ -57,7 +57,7 @@ window.STORE_CONFIG = {
   goldExchange: {
     enabled: true,
     officialGold260Thb: 50,
-    silverPerGold: 11000, // <-- Cukup ganti angka ini saat kurs Silver per 1 Gold berubah
+    silverPerGold: 12000, // <-- Cukup ganti angka ini saat kurs Silver per 1 Gold berubah
     marginPercent: 20,   // <-- Margin keuntungan Anda (25%)
     roundToNearest: 100, // Pembulatan harga ke atas per Rp 100
     goldEquivalent: {
