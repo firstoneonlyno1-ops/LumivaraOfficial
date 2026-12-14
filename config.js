@@ -5,9 +5,9 @@ window.STORE_CONFIG = {
 
   // Pengaturan Live Sync Google Sheet (Publikasikan Sheet sebagai CSV: File -> Bagikan -> Publikasikan ke web -> CSV)
   googleSheetSync: {
-    enabled: false, // Ubah menjadi true setelah memasukkan URL CSV Google Sheet Anda
-    csvUrl: "",     // Tempel link https://docs.google.com/spreadsheets/d/e/.../pub?output=csv di sini
-    refreshIntervalSeconds: 60 // Otomatis perbarui harga/kurs setiap 60 detik
+    enabled: true, // Ubah menjadi true setelah memasukkan URL CSV Google Sheet Anda
+    csvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQQwknn0orZpyZ_qGlREKubcMHxpKKHJ0RHkSiRY4t3tnMgD0nEnMJ57gBJHHWsNdCXChploeEO1vIq/pub?gid=0&single=true&output=csv",     // Tempel link https://docs.google.com/spreadsheets/d/e/.../pub?output=csv di sini
+    refreshIntervalSeconds: 15 // Otomatis perbarui harga/kurs setiap 60 detik
   },
 
   // Daftar Transaksi Asli Terbaru (Isi manual dari riwayat WA/Telegram Anda agar tampil di Live Ticker)
