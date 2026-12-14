@@ -6,10 +6,7 @@ window.STORE_CONFIG = {
   // Daftar Transaksi Asli Terbaru (Isi manual dari riwayat WA/Telegram Anda agar tampil di Live Ticker)
   // Kosongkan [] jika hanya ingin menampilkan pesanan asli dari browser pengunjung
   recentOrders: [
-    { account: "Asmodian", region: "SEA", itemName: "1.100 Gold", paymentName: "QRIS", timeLabel: "Hari ini" },
-    { account: "ipankehek", region: "SEA", itemName: "Launch Pack 7", paymentName: "QRIS", timeLabel: "Hari ini" },
-    { account: "Gurez", region: "SEA", itemName: "1.100 Gold", paymentName: "QRIS", timeLabel: "Hari ini" }
-  ],
+    },
     
     // Contoh format (hapus tanda // di depan jika ingin mengaktifkan):
     // { account: "ArthurPendragon", region: "SEA", itemName: "1.100 Gold", paymentName: "QRIS", timeLabel: "Hari ini" },
@@ -32,7 +29,7 @@ window.STORE_CONFIG = {
   contacts: {
     whatsapp: {
       enabled: true,
-      number: "6289515401521",
+      number: "6288211707878",
       labelId: "Lanjut via WhatsApp",
       labelEn: "Continue via WhatsApp"
     },
@@ -60,7 +57,7 @@ window.STORE_CONFIG = {
   goldExchange: {
     enabled: true,
     officialGold260Thb: 50,
-    silverPerGold: 8750, // <-- Cukup ganti angka ini saat kurs Silver per 1 Gold berubah
+    silverPerGold: 9000, // <-- Cukup ganti angka ini saat kurs Silver per 1 Gold berubah
     marginPercent: 20,   // <-- Margin keuntungan Anda (25%)
     roundToNearest: 100, // Pembulatan harga ke atas per Rp 100
     goldEquivalent: {
