@@ -9,7 +9,8 @@ window.STORE_CONFIG = {
     
     // Contoh format (hapus tanda // di depan jika ingin mengaktifkan):
     // { account: "ArthurPendragon", region: "SEA", itemName: "1.100 Gold", paymentName: "QRIS", timeLabel: "Hari ini" },
-
+],
+    
   // Pengaturan Popup Notifikasi Saat Website Dibuka
   welcomePopup: {
     enabled: true,
