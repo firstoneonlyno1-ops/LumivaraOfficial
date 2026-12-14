@@ -253,19 +253,6 @@
 
       <!-- TOOLBAR KANAN: BAHASA, MATA UANG, CEK TRANSAKSI -->
       <div class="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
-        <!-- Tombol Musik BGM RPG -->
-        <button
-          type="button"
-          id="bgmToggleBtn"
-          onclick="toggleRpgBgm()"
-          title="RPG Fantasy Music"
-          aria-label="Toggle RPG Background Music"
-          class="inline-flex items-center gap-1 px-2.5 py-1.5 sm:py-2 rounded-lg bg-night-900 hover:bg-night-800 border border-night-700 hover:border-amber-400/60 text-xs font-bold text-slate-300 transition cursor-pointer"
-        >
-          <span id="bgmIcon">&#9835;</span>
-          <span id="bgmStatusLabel" class="hidden md:inline font-pixel text-[10px]">BGM: OFF</span>
-        </button>
-
         <!-- Pemilih Bahasa -->
         <div class="relative">
           <select
@@ -2205,92 +2192,6 @@
         quickPromo(wp.promoCode);
       }
       closeWelcomePopup();
-    }
-
-    /**
-     * PEMUTAR MUSIK LATAR RPG FANTASY 16-BIT (BEBAS HAK CIPTA, TANPA FILE MP3)
-     */
-    const rpgBgm = {
-      ctx: null,
-      isPlaying: false,
-      timerId: null,
-      step: 0,
-      melody: [
-        329.63, 392.00, 493.88, 659.25, 587.33, 493.88, 392.00, 440.00,
-        392.00, 329.63, 293.66, 329.63, 392.00, 440.00, 493.88, 0,
-        329.63, 392.00, 493.88, 659.25, 739.99, 659.25, 587.33, 493.88,
-        523.25, 493.88, 440.00, 392.00, 329.63, 293.66, 329.63, 0
-      ],
-      bass: [
-        164.81, 0, 164.81, 0, 146.83, 0, 146.83, 0,
-        130.81, 0, 130.81, 0, 146.83, 0, 164.81, 0,
-        164.81, 0, 164.81, 0, 196.00, 0, 196.00, 0,
-        130.81, 0, 146.83, 0, 164.81, 0, 164.81, 0
-      ]
-    };
-
-    function playRpgNote(freq, duration, type, volume) {
-      if (!rpgBgm.ctx || !freq) return;
-      const now = rpgBgm.ctx.currentTime;
-      const osc = rpgBgm.ctx.createOscillator();
-      const gain = rpgBgm.ctx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, now);
-
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(volume, now + 0.03);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-      osc.connect(gain);
-      gain.connect(rpgBgm.ctx.destination);
-      osc.start(now);
-      osc.stop(now + duration + 0.02);
-    }
-
-    function updateBgmButtonUI() {
-      const btn = document.getElementById("bgmToggleBtn");
-      const icon = document.getElementById("bgmIcon");
-      const label = document.getElementById("bgmStatusLabel");
-      if (!btn || !icon || !label) return;
-
-      if (rpgBgm.isPlaying) {
-        btn.className = "inline-flex items-center gap-1 px-2.5 py-1.5 sm:py-2 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400 text-xs font-bold text-amber-300 transition cursor-pointer";
-        icon.textContent = "♫";
-        label.textContent = "BGM: ON";
-      } else {
-        btn.className = "inline-flex items-center gap-1 px-2.5 py-1.5 sm:py-2 rounded-lg bg-night-900 hover:bg-night-800 border border-night-700 hover:border-amber-400/60 text-xs font-bold text-slate-300 transition cursor-pointer";
-        icon.textContent = "♪";
-        label.textContent = "BGM: OFF";
-      }
-    }
-
-    function toggleRpgBgm() {
-      if (rpgBgm.isPlaying) {
-        rpgBgm.isPlaying = false;
-        clearInterval(rpgBgm.timerId);
-        rpgBgm.timerId = null;
-        updateBgmButtonUI();
-        return;
-      }
-
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      if (!rpgBgm.ctx) rpgBgm.ctx = new AudioCtx();
-      if (rpgBgm.ctx.state === "suspended") rpgBgm.ctx.resume();
-
-      rpgBgm.isPlaying = true;
-      updateBgmButtonUI();
-
-      const tick = () => {
-        if (!rpgBgm.isPlaying) return;
-        const idx = rpgBgm.step % rpgBgm.melody.length;
-        playRpgNote(rpgBgm.melody[idx], 0.34, "triangle", 0.045);
-        playRpgNote(rpgBgm.bass[idx], 0.42, "sine", 0.055);
-        rpgBgm.step += 1;
-      };
-
-      tick();
-      rpgBgm.timerId = setInterval(tick, 360);
     }
 
     function scrollToCalculator() {
