@@ -6,7 +6,6 @@ window.STORE_CONFIG = {
   // Daftar Transaksi Asli Terbaru (Isi manual dari riwayat WA/Telegram Anda agar tampil di Live Ticker)
   // Kosongkan [] jika hanya ingin menampilkan pesanan asli dari browser pengunjung
   recentOrders: [
-    },
     
     // Contoh format (hapus tanda // di depan jika ingin mengaktifkan):
     // { account: "ArthurPendragon", region: "SEA", itemName: "1.100 Gold", paymentName: "QRIS", timeLabel: "Hari ini" },
