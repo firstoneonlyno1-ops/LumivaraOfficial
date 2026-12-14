@@ -3,6 +3,13 @@ window.STORE_CONFIG = {
   tagline: "Classic 2D Pixel-Art Fantasy MMORPG Top-Up",
   defaultCurrency: "IDR",
 
+  // Pengaturan Live Sync Google Sheet (Publikasikan Sheet sebagai CSV: File -> Bagikan -> Publikasikan ke web -> CSV)
+  googleSheetSync: {
+    enabled: false, // Ubah menjadi true setelah memasukkan URL CSV Google Sheet Anda
+    csvUrl: "",     // Tempel link https://docs.google.com/spreadsheets/d/e/.../pub?output=csv di sini
+    refreshIntervalSeconds: 60 // Otomatis perbarui harga/kurs setiap 60 detik
+  },
+
   // Daftar Transaksi Asli Terbaru (Isi manual dari riwayat WA/Telegram Anda agar tampil di Live Ticker)
   // Kosongkan [] jika hanya ingin menampilkan pesanan asli dari browser pengunjung
   recentOrders: [

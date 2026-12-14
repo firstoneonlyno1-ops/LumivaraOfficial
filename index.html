@@ -253,6 +253,19 @@
 
       <!-- TOOLBAR KANAN: BAHASA, MATA UANG, CEK TRANSAKSI -->
       <div class="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
+        <!-- Tombol Musik BGM RPG -->
+        <button
+          type="button"
+          id="bgmToggleBtn"
+          onclick="toggleRpgBgm()"
+          title="RPG Fantasy Music"
+          aria-label="Toggle RPG Background Music"
+          class="inline-flex items-center gap-1 px-2.5 py-1.5 sm:py-2 rounded-lg bg-night-900 hover:bg-night-800 border border-night-700 hover:border-amber-400/60 text-xs font-bold text-slate-300 transition cursor-pointer"
+        >
+          <span id="bgmIcon">&#9835;</span>
+          <span id="bgmStatusLabel" class="hidden md:inline font-pixel text-[10px]">BGM: OFF</span>
+        </button>
+
         <!-- Pemilih Bahasa -->
         <div class="relative">
           <select
@@ -536,7 +549,7 @@
               <p data-i18n="calcSub" class="text-xs text-slate-400 mt-0.5">Hitung otomatis kebutuhan Gold/Silver sesuai kurs pasar terkini &amp; pesan nominal bebas</p>
             </div>
             <span id="calcRateBadge" class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/40 font-pixel text-[11px] text-amber-300 font-bold">
-              1 Gold = 8.500 Silver
+              1 Gold = 12.000 Silver
             </span>
           </div>
 
@@ -580,11 +593,11 @@
           <div class="rounded-xl bg-night-950/90 border border-night-700/90 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
             <div class="text-slate-300">
               <span data-i18n="calcEquivLabel" class="text-slate-400">Setara Exchange:</span>
-              <strong id="calcEquivOutput" class="text-sky-300 ml-1">8.500.000 Silver</strong>
+              <strong id="calcEquivOutput" class="text-sky-300 ml-1">12.000.000 Silver</strong>
             </div>
             <div class="text-slate-300">
               <span data-i18n="calcEstPriceLabel" class="text-slate-400">Estimasi Harga:</span>
-              <strong id="calcPriceOutput" class="font-pixel text-sm text-amber-300 ml-1">Rp 113.000</strong>
+              <strong id="calcPriceOutput" class="font-pixel text-sm text-amber-300 ml-1">Rp 124.700</strong>
             </div>
           </div>
         </section>
@@ -707,7 +720,7 @@
       <div id="welcomePopupPromoBox" class="mt-4 p-3 rounded-xl bg-night-950/90 border border-amber-400/35 flex items-center justify-between gap-2">
         <div>
           <p class="text-[10px] text-slate-400 uppercase tracking-wider">Kode Voucher Aktif</p>
-          <p id="welcomePopupPromoCode" class="font-pixel text-sm text-amber-300 mt-0.5">LUMIVARA</p>
+          <p id="welcomePopupPromoCode" class="font-pixel text-sm text-amber-300 mt-0.5">NEWUSER</p>
         </div>
         <button type="button" onclick="claimWelcomePromo()" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-xs font-bold text-amber-300 transition cursor-pointer">
           Pakai Kode
@@ -842,7 +855,7 @@
   <script>
     /**
      * KONFIGURASI DEFAULT (BASIS RUPIAH / IDR)
-     * Akan digabung otomatis dengan window.STORE_CONFIG dari ./config.js
+     * Disamakan 100% dengan config.js Anda & tetap akan ditimpa otomatis oleh ./config.js saat online
      */
     const DEFAULT_STORE_CONFIG = {
       storeName: "LUMIVARA TOP-UP",
@@ -856,7 +869,7 @@
         titleEn: "Welcome to Lumivara Top-Up!",
         messageId: "Top-Up Lumivara Gold, Silver, Premium Membership & Starter Pack 100% Legal tanpa login akun. Gunakan kode voucher LUMIVARA atau NEWUSER untuk potongan harga langsung!",
         messageEn: "100% Legal Top-Up for Lumivara Gold, Silver, Premium Membership & Starter Packs with zero account login. Use promo code LUMIVARA or NEWUSER for an instant discount!",
-        promoCode: "LUMIVARA",
+        promoCode: "NEWUSER",
         buttonId: "Mulai Top-Up Sekarang",
         buttonEn: "Start Top-Up Now"
       },
@@ -868,17 +881,17 @@
         EUR: { symbol: "€", name: "Euro", rateFromIdr: 17500, decimals: 2 },
         AUD: { symbol: "A$", name: "Australian Dollar", rateFromIdr: 10500, decimals: 2 },
         PHP: { symbol: "₱", name: "Philippine Peso", rateFromIdr: 280, decimals: 2 },
-        THB: { symbol: "฿", name: "Thai Baht", rateFromIdr: 470, decimals: 2 }
+        THB: { symbol: "฿", name: "Thai Baht", rateFromIdr: 540, decimals: 2 }
       },
       contacts: {
-        whatsapp: { enabled: true, number: "6289515401521", labelId: "Lanjut via WhatsApp", labelEn: "Continue via WhatsApp" },
+        whatsapp: { enabled: true, number: "6288211707878", labelId: "Lanjut via WhatsApp", labelEn: "Continue via WhatsApp" },
         telegram: { enabled: true, username: "lumivaraonline", labelId: "Lanjut via Telegram", labelEn: "Continue via Telegram" }
       },
       goldExchange: {
         enabled: true,
         officialGold260Thb: 50,
-        silverPerGold: 8500,
-        marginPercent: 25,
+        silverPerGold: 12000,
+        marginPercent: 20,
         roundToNearest: 100,
         goldEquivalent: {
           "gold-260": 260, "gold-530": 520, "gold-1100": 1040, "gold-2300": 2080,
@@ -902,7 +915,7 @@
       paymentFees: { qris: 0, ewallet: 1500, va: 3500, minimarket: 2500, paypal_intl: 5000 },
       promos: {
         "LUMIVARA": { active: true, type: "fixed", value: 3000, minPurchase: 78000 },
-        "NEWUSER": { active: true, type: "percent", value: 5, maxDiscount: 6500, minPurchase: 129900 }
+        "NEWUSER": { active: true, type: "percent", value: 5, maxDiscount: 1000000, minPurchase: 129900 }
       }
     };
 
@@ -920,6 +933,11 @@
     const STORE_CONFIG = {
       storeName: EXTERNAL_CFG.storeName || DEFAULT_STORE_CONFIG.storeName,
       tagline: EXTERNAL_CFG.tagline || DEFAULT_STORE_CONFIG.tagline,
+      googleSheetSync: {
+        enabled: Boolean(EXTERNAL_CFG.googleSheetSync?.enabled),
+        csvUrl: EXTERNAL_CFG.googleSheetSync?.csvUrl || "",
+        refreshIntervalSeconds: Number(EXTERNAL_CFG.googleSheetSync?.refreshIntervalSeconds || 60)
+      },
       recentOrders: Array.isArray(EXTERNAL_CFG.recentOrders) ? EXTERNAL_CFG.recentOrders : [],
       welcomePopup: { ...DEFAULT_STORE_CONFIG.welcomePopup, ...(EXTERNAL_CFG.welcomePopup || {}) },
       defaultCurrency: EXTERNAL_CFG.defaultCurrency || DEFAULT_STORE_CONFIG.defaultCurrency,
@@ -1510,9 +1528,9 @@
     function getItemPriceIdr(itemId) {
       const exCfg = STORE_CONFIG.goldExchange;
       if (exCfg && exCfg.enabled) {
-        const thbRate = Number(STORE_CONFIG.currencies?.THB?.rateFromIdr || 470);
+        const thbRate = Number(STORE_CONFIG.currencies?.THB?.rateFromIdr || 540);
         const idrPerGold = (Number(exCfg.officialGold260Thb || 50) * thbRate) / 260;
-        const marginMult = 1 + (Number(exCfg.marginPercent || 25) / 100);
+        const marginMult = 1 + (Number(exCfg.marginPercent || 20) / 100);
         const roundStep = Number(exCfg.roundToNearest || 100);
 
         if (exCfg.goldEquivalent && typeof exCfg.goldEquivalent[itemId] === "number") {
@@ -1520,7 +1538,7 @@
           return Math.ceil(rawIdr / roundStep) * roundStep;
         }
         if (exCfg.silverAmount && typeof exCfg.silverAmount[itemId] === "number") {
-          const goldNeeded = exCfg.silverAmount[itemId] / Number(exCfg.silverPerGold || 8500);
+          const goldNeeded = exCfg.silverAmount[itemId] / Number(exCfg.silverPerGold || 12000);
           const rawIdr = goldNeeded * idrPerGold * marginMult;
           return Math.ceil(rawIdr / roundStep) * roundStep;
         }
@@ -1709,7 +1727,7 @@
 
       const activeCatObj = CATEGORIES.find(c => c.id === state.activeCategory);
       const noticeText = state.lang === "en" ? activeCatObj.noticeEn : activeCatObj.noticeId;
-      const silverRate = Number(STORE_CONFIG.goldExchange?.silverPerGold || 8500).toLocaleString("id-ID");
+      const silverRate = Number(STORE_CONFIG.goldExchange?.silverPerGold || 12000).toLocaleString("id-ID");
       const rateBadge = state.activeCategory === "silver"
         ? `<span class="ml-auto px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/40 font-pixel text-[10px] text-amber-300 whitespace-nowrap">1G = ${silverRate}S</span>`
         : "";
@@ -2189,6 +2207,92 @@
       closeWelcomePopup();
     }
 
+    /**
+     * PEMUTAR MUSIK LATAR RPG FANTASY 16-BIT (BEBAS HAK CIPTA, TANPA FILE MP3)
+     */
+    const rpgBgm = {
+      ctx: null,
+      isPlaying: false,
+      timerId: null,
+      step: 0,
+      melody: [
+        329.63, 392.00, 493.88, 659.25, 587.33, 493.88, 392.00, 440.00,
+        392.00, 329.63, 293.66, 329.63, 392.00, 440.00, 493.88, 0,
+        329.63, 392.00, 493.88, 659.25, 739.99, 659.25, 587.33, 493.88,
+        523.25, 493.88, 440.00, 392.00, 329.63, 293.66, 329.63, 0
+      ],
+      bass: [
+        164.81, 0, 164.81, 0, 146.83, 0, 146.83, 0,
+        130.81, 0, 130.81, 0, 146.83, 0, 164.81, 0,
+        164.81, 0, 164.81, 0, 196.00, 0, 196.00, 0,
+        130.81, 0, 146.83, 0, 164.81, 0, 164.81, 0
+      ]
+    };
+
+    function playRpgNote(freq, duration, type, volume) {
+      if (!rpgBgm.ctx || !freq) return;
+      const now = rpgBgm.ctx.currentTime;
+      const osc = rpgBgm.ctx.createOscillator();
+      const gain = rpgBgm.ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(volume, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(gain);
+      gain.connect(rpgBgm.ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function updateBgmButtonUI() {
+      const btn = document.getElementById("bgmToggleBtn");
+      const icon = document.getElementById("bgmIcon");
+      const label = document.getElementById("bgmStatusLabel");
+      if (!btn || !icon || !label) return;
+
+      if (rpgBgm.isPlaying) {
+        btn.className = "inline-flex items-center gap-1 px-2.5 py-1.5 sm:py-2 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400 text-xs font-bold text-amber-300 transition cursor-pointer";
+        icon.textContent = "♫";
+        label.textContent = "BGM: ON";
+      } else {
+        btn.className = "inline-flex items-center gap-1 px-2.5 py-1.5 sm:py-2 rounded-lg bg-night-900 hover:bg-night-800 border border-night-700 hover:border-amber-400/60 text-xs font-bold text-slate-300 transition cursor-pointer";
+        icon.textContent = "♪";
+        label.textContent = "BGM: OFF";
+      }
+    }
+
+    function toggleRpgBgm() {
+      if (rpgBgm.isPlaying) {
+        rpgBgm.isPlaying = false;
+        clearInterval(rpgBgm.timerId);
+        rpgBgm.timerId = null;
+        updateBgmButtonUI();
+        return;
+      }
+
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      if (!rpgBgm.ctx) rpgBgm.ctx = new AudioCtx();
+      if (rpgBgm.ctx.state === "suspended") rpgBgm.ctx.resume();
+
+      rpgBgm.isPlaying = true;
+      updateBgmButtonUI();
+
+      const tick = () => {
+        if (!rpgBgm.isPlaying) return;
+        const idx = rpgBgm.step % rpgBgm.melody.length;
+        playRpgNote(rpgBgm.melody[idx], 0.34, "triangle", 0.045);
+        playRpgNote(rpgBgm.bass[idx], 0.42, "sine", 0.055);
+        rpgBgm.step += 1;
+      };
+
+      tick();
+      rpgBgm.timerId = setInterval(tick, 360);
+    }
+
     function scrollToCalculator() {
       const el = document.getElementById("calc-section");
       if (el) {
@@ -2200,11 +2304,11 @@
       const type = document.getElementById("calcTypeSelect")?.value || "gold";
       const rawQty = Math.max(1, Number(document.getElementById("calcAmountInput")?.value || 1));
       const exCfg = STORE_CONFIG.goldExchange || {};
-      const thbRate = Number(STORE_CONFIG.currencies?.THB?.rateFromIdr || 470);
+      const thbRate = Number(STORE_CONFIG.currencies?.THB?.rateFromIdr || 540);
       const idrPerGold = (Number(exCfg.officialGold260Thb || 50) * thbRate) / 260;
-      const marginMult = 1 + (Number(exCfg.marginPercent || 25) / 100);
+      const marginMult = 1 + (Number(exCfg.marginPercent || 20) / 100);
       const roundStep = Number(exCfg.roundToNearest || 100);
-      const silverPerGold = Number(exCfg.silverPerGold || 8500);
+      const silverPerGold = Number(exCfg.silverPerGold || 12000);
 
       let goldNeeded = 0;
       let labelName = "";
@@ -2313,6 +2417,116 @@
       track.innerHTML = singlePass + singlePass;
     }
 
+    /**
+     * LIVE SYNC GOOGLE SHEET (CSV)
+     */
+    function parseCsvRows(csvText) {
+      return csvText
+        .split(/\r?\n/)
+        .map(line => line.trim())
+        .filter(Boolean)
+        .map(line => {
+          const cols = [];
+          let cur = "";
+          let inQuotes = false;
+          for (let i = 0; i < line.length; i++) {
+            const ch = line[i];
+            if (ch === '"') {
+              if (inQuotes && line[i + 1] === '"') {
+                cur += '"';
+                i++;
+              } else {
+                inQuotes = !inQuotes;
+              }
+            } else if (ch === "," && !inQuotes) {
+              cols.push(cur.trim());
+              cur = "";
+            } else {
+              cur += ch;
+            }
+          }
+          cols.push(cur.trim());
+          return cols;
+        });
+    }
+
+    async function syncFromGoogleSheet() {
+      const syncCfg = STORE_CONFIG.googleSheetSync;
+      if (!syncCfg || !syncCfg.enabled || !syncCfg.csvUrl) return;
+
+      try {
+        const sep = syncCfg.csvUrl.includes("?") ? "&" : "?";
+        const res = await fetch(`${syncCfg.csvUrl}${sep}_ts=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+
+        const text = await res.text();
+        const rows = parseCsvRows(text);
+        const sheetOrders = [];
+        let changed = false;
+
+        rows.forEach((cols) => {
+          const key = (cols[0] || "").trim();
+          const valRaw = (cols[1] || "").trim();
+          if (!key || key.toLowerCase() === "key") return;
+
+          if (key === "silverPerGold" && !isNaN(Number(valRaw))) {
+            STORE_CONFIG.goldExchange.silverPerGold = Number(valRaw);
+            changed = true;
+          } else if (key === "marginPercent" && !isNaN(Number(valRaw))) {
+            STORE_CONFIG.goldExchange.marginPercent = Number(valRaw);
+            changed = true;
+          } else if (key === "officialGold260Thb" && !isNaN(Number(valRaw))) {
+            STORE_CONFIG.goldExchange.officialGold260Thb = Number(valRaw);
+            changed = true;
+          } else if (key === "goldExchangeEnabled") {
+            STORE_CONFIG.goldExchange.enabled = valRaw.toLowerCase() === "true" || valRaw === "1";
+            changed = true;
+          } else if (key.startsWith("rate_")) {
+            const curCode = key.replace("rate_", "").toUpperCase();
+            if (STORE_CONFIG.currencies[curCode] && !isNaN(Number(valRaw))) {
+              STORE_CONFIG.currencies[curCode].rateFromIdr = Number(valRaw);
+              changed = true;
+            }
+          } else if (key.startsWith("fee_")) {
+            const payKey = key.replace("fee_", "");
+            if (!isNaN(Number(valRaw))) {
+              STORE_CONFIG.paymentFees[payKey] = Number(valRaw);
+              changed = true;
+            }
+          } else if (key.startsWith("price_")) {
+            const itemKey = key.replace("price_", "");
+            if (!isNaN(Number(valRaw))) {
+              STORE_CONFIG.prices[itemKey] = Number(valRaw);
+              changed = true;
+            }
+          } else if (key.toLowerCase() === "order" && cols[1]) {
+            sheetOrders.push({
+              account: cols[1] || "Player",
+              region: cols[2] || "SEA",
+              itemName: cols[3] || "",
+              paymentName: cols[4] || "",
+              timeLabel: cols[5] || ""
+            });
+          }
+        });
+
+        if (sheetOrders.length > 0) {
+          STORE_CONFIG.recentOrders = sheetOrders;
+          changed = true;
+        }
+
+        if (changed) {
+          renderCategories();
+          renderItems();
+          if (state.appliedPromoCode) applyPromo();
+          renderPayments();
+          updateSummary();
+          updateLiveCalculator(false);
+          renderLiveTickerItems();
+        }
+      } catch (_) {}
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("headerStoreName").textContent = STORE_CONFIG.storeName;
       document.getElementById("headerTagline").textContent = STORE_CONFIG.tagline;
@@ -2329,6 +2543,12 @@
       updateLiveCalculator(false);
       renderLiveTickerItems();
       initWelcomePopup();
+
+      if (STORE_CONFIG.googleSheetSync && STORE_CONFIG.googleSheetSync.enabled && STORE_CONFIG.googleSheetSync.csvUrl) {
+        syncFromGoogleSheet();
+        const intervalSec = Math.max(15, Number(STORE_CONFIG.googleSheetSync.refreshIntervalSeconds || 60));
+        setInterval(syncFromGoogleSheet, intervalSec * 1000);
+      }
 
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
