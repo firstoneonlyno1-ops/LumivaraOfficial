@@ -1478,7 +1478,10 @@
       isCustomCalcActive: false,
       selectedPaymentId: "qris",
       appliedPromoCode: null,
-      latestOrder: null
+      latestOrder: null,
+      hiddenItems: new Set(),
+      hiddenPayments: new Set(),
+      welcomePopupShown: false
     };
 
     if (!STORE_CONFIG.currencies[state.currency]) {
@@ -1727,7 +1730,7 @@
 
     function renderItems() {
       const container = document.getElementById("itemsGrid");
-      const filtered = CATALOG_ITEMS.filter(item => item.category === state.activeCategory);
+      const filtered = CATALOG_ITEMS.filter(item => item.category === state.activeCategory && !state.hiddenItems.has(item.id));
 
       container.innerHTML = filtered.map(item => {
         const active = !state.isCustomCalcActive && state.selectedItemId === item.id;
@@ -1759,7 +1762,7 @@
       const container = document.getElementById("paymentGrid");
       const { basePrice, discount } = calculateTotalsIdr();
 
-      container.innerHTML = PAYMENT_METHODS.map(pay => {
+      container.innerHTML = PAYMENT_METHODS.filter(pay => !state.hiddenPayments.has(pay.id)).map(pay => {
         const active = state.selectedPaymentId === pay.id;
         const feeIdr = getPaymentFeeIdr(pay.id);
         const estTotalIdr = Math.max(0, basePrice + feeIdr - discount);
@@ -1856,7 +1859,7 @@
     function selectCategory(catId) {
       state.isCustomCalcActive = false;
       state.activeCategory = catId;
-      const firstInCat = CATALOG_ITEMS.find(i => i.category === catId);
+      const firstInCat = CATALOG_ITEMS.find(i => i.category === catId && !state.hiddenItems.has(i.id));
       if (firstInCat) state.selectedItemId = firstInCat.id;
       renderCategories();
       renderItems();
@@ -2070,22 +2073,31 @@
       if (navigator.clipboard && window.isSecureContext) {
         return navigator.clipboard.writeText(text);
       }
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.left = "-9999px";
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-      return Promise.resolve();
+      return new Promise((resolve, reject) => {
+        try {
+          const textArea = document.createElement("textarea");
+          textArea.value = text;
+          textArea.style.position = "fixed";
+          textArea.style.left = "-9999px";
+          document.body.appendChild(textArea);
+          textArea.focus();
+          textArea.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(textArea);
+          if (ok) resolve();
+          else reject(new Error("Copy failed"));
+        } catch (err) {
+          reject(err);
+        }
+      });
     }
 
     function copyOrderFormat() {
       if (!state.latestOrder) return;
-      copyTextSafe(buildOrderMessage(state.latestOrder)).then(() => {
-        showToast(t("toastCopied"));
-      });
+      const text = buildOrderMessage(state.latestOrder);
+      copyTextSafe(text)
+        .then(() => showToast(t("toastCopied")))
+        .catch(() => showToast(t("toastCopied")));
     }
 
     function getOrderHistory() {
@@ -2161,9 +2173,12 @@
       else closeModal("helpModal");
     }
 
-    function initWelcomePopup() {
+    function initWelcomePopup(forceRefresh = false) {
       const wp = STORE_CONFIG.welcomePopup;
-      if (!wp || !wp.enabled) return;
+      if (!wp || !wp.enabled) {
+        if (forceRefresh) closeWelcomePopup();
+        return;
+      }
 
       const isId = state.lang === "id" || state.lang === "ms";
       document.getElementById("welcomePopupBadge").textContent = isId ? (wp.badgeId || "PENGUMUMAN RESMI") : (wp.badgeEn || "OFFICIAL ANNOUNCEMENT");
@@ -2179,7 +2194,10 @@
         promoBox.classList.add("hidden");
       }
 
-      openModal("welcomePopupModal");
+      if (!state.welcomePopupShown) {
+        state.welcomePopupShown = true;
+        openModal("welcomePopupModal");
+      }
     }
 
     function closeWelcomePopup() {
@@ -2363,6 +2381,8 @@
         const text = await res.text();
         const rows = parseCsvRows(text);
         const sheetOrders = [];
+        const newHiddenItems = new Set();
+        const newHiddenPayments = new Set();
         let changed = false;
 
         rows.forEach((cols) => {
@@ -2370,7 +2390,15 @@
           const valRaw = (cols[1] || "").trim();
           if (!key || key.toLowerCase() === "key") return;
 
-          if (key === "silverPerGold" && !isNaN(Number(valRaw))) {
+          if (key === "storeName" && valRaw) {
+            STORE_CONFIG.storeName = valRaw;
+            document.getElementById("headerStoreName").textContent = valRaw;
+            changed = true;
+          } else if (key === "tagline" && valRaw) {
+            STORE_CONFIG.tagline = valRaw;
+            document.getElementById("headerTagline").textContent = valRaw;
+            changed = true;
+          } else if (key === "silverPerGold" && !isNaN(Number(valRaw))) {
             STORE_CONFIG.goldExchange.silverPerGold = Number(valRaw);
             changed = true;
           } else if (key === "marginPercent" && !isNaN(Number(valRaw))) {
@@ -2378,6 +2406,9 @@
             changed = true;
           } else if (key === "officialGold260Thb" && !isNaN(Number(valRaw))) {
             STORE_CONFIG.goldExchange.officialGold260Thb = Number(valRaw);
+            changed = true;
+          } else if (key === "roundToNearest" && !isNaN(Number(valRaw))) {
+            STORE_CONFIG.goldExchange.roundToNearest = Math.max(1, Number(valRaw));
             changed = true;
           } else if (key === "goldExchangeEnabled") {
             STORE_CONFIG.goldExchange.enabled = valRaw.toLowerCase() === "true" || valRaw === "1";
@@ -2400,6 +2431,72 @@
               STORE_CONFIG.prices[itemKey] = Number(valRaw);
               changed = true;
             }
+          } else if (key.startsWith("goldEq_")) {
+            const itemKey = key.replace("goldEq_", "");
+            if (!isNaN(Number(valRaw))) {
+              STORE_CONFIG.goldExchange.goldEquivalent[itemKey] = Number(valRaw);
+              changed = true;
+            }
+          } else if (key.startsWith("badge_")) {
+            const itemKey = key.replace("badge_", "");
+            const targetItem = CATALOG_ITEMS.find(i => i.id === itemKey);
+            if (targetItem) {
+              targetItem.badge = valRaw;
+              changed = true;
+            }
+          } else if (key === "hide_item" && valRaw) {
+            newHiddenItems.add(valRaw);
+            changed = true;
+          } else if (key === "hide_payment" && valRaw) {
+            newHiddenPayments.add(valRaw);
+            changed = true;
+          } else if (key.startsWith("promo_")) {
+            const code = key.replace("promo_", "").toUpperCase();
+            if (code) {
+              const isActive = valRaw.toLowerCase() === "true" || valRaw === "1";
+              const pType = (cols[2] || "fixed").trim().toLowerCase() === "percent" ? "percent" : "fixed";
+              const pVal = Number(cols[3] || 0);
+              const pMin = Number(cols[4] || 0);
+              const pMax = Number(cols[5] || 0);
+              STORE_CONFIG.promos[code] = {
+                active: isActive,
+                type: pType,
+                value: pVal,
+                minPurchase: pMin,
+                ...(pMax > 0 ? { maxDiscount: pMax } : {})
+              };
+              changed = true;
+            }
+          } else if (key === "wa_number" && valRaw) {
+            STORE_CONFIG.contacts.whatsapp.number = valRaw.replace(/\D/g, "");
+            changed = true;
+          } else if (key === "wa_enabled") {
+            STORE_CONFIG.contacts.whatsapp.enabled = valRaw.toLowerCase() === "true" || valRaw === "1";
+            changed = true;
+          } else if (key === "tele_username" && valRaw) {
+            STORE_CONFIG.contacts.telegram.username = valRaw.replace(/^@/, "");
+            changed = true;
+          } else if (key === "tele_enabled") {
+            STORE_CONFIG.contacts.telegram.enabled = valRaw.toLowerCase() === "true" || valRaw === "1";
+            changed = true;
+          } else if (key === "popup_enabled") {
+            STORE_CONFIG.welcomePopup.enabled = valRaw.toLowerCase() === "true" || valRaw === "1";
+            changed = true;
+          } else if (key === "popup_titleId" && valRaw) {
+            STORE_CONFIG.welcomePopup.titleId = valRaw;
+            changed = true;
+          } else if (key === "popup_titleEn" && valRaw) {
+            STORE_CONFIG.welcomePopup.titleEn = valRaw;
+            changed = true;
+          } else if (key === "popup_messageId" && valRaw) {
+            STORE_CONFIG.welcomePopup.messageId = valRaw;
+            changed = true;
+          } else if (key === "popup_messageEn" && valRaw) {
+            STORE_CONFIG.welcomePopup.messageEn = valRaw;
+            changed = true;
+          } else if (key === "popup_promoCode" && valRaw) {
+            STORE_CONFIG.welcomePopup.promoCode = valRaw.toUpperCase();
+            changed = true;
           } else if (key.toLowerCase() === "order" && cols[1]) {
             sheetOrders.push({
               account: cols[1] || "Player",
@@ -2411,12 +2508,30 @@
           }
         });
 
+        state.hiddenItems = newHiddenItems;
+        state.hiddenPayments = newHiddenPayments;
+
+        if (state.hiddenItems.has(state.selectedItemId)) {
+          const fallbackItem = CATALOG_ITEMS.find(i => i.category === state.activeCategory && !state.hiddenItems.has(i.id))
+            || CATALOG_ITEMS.find(i => !state.hiddenItems.has(i.id));
+          if (fallbackItem) {
+            state.activeCategory = fallbackItem.category;
+            state.selectedItemId = fallbackItem.id;
+          }
+        }
+
+        if (state.hiddenPayments.has(state.selectedPaymentId)) {
+          const fallbackPay = PAYMENT_METHODS.find(p => !state.hiddenPayments.has(p.id));
+          if (fallbackPay) state.selectedPaymentId = fallbackPay.id;
+        }
+
         if (sheetOrders.length > 0) {
           STORE_CONFIG.recentOrders = sheetOrders;
           changed = true;
         }
 
         if (changed) {
+          initWelcomePopup(true);
           renderCategories();
           renderItems();
           if (state.appliedPromoCode) applyPromo();
