@@ -6,7 +6,7 @@ window.STORE_CONFIG = {
   // Pengaturan Live Sync Google Sheet (Publikasikan Sheet sebagai CSV: File -> Bagikan -> Publikasikan ke web -> CSV)
   googleSheetSync: {
     enabled: true, // Ubah menjadi true setelah memasukkan URL CSV Google Sheet Anda
-    csvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQQwknn0orZpyZ_qGlREKubcMHxpKKHJ0RHkSiRY4t3tnMgD0nEnMJ57gBJHHWsNdCXChploeEO1vIq/pub?gid=0&single=true&output=csv",     // Tempel link https://docs.google.com/spreadsheets/d/e/.../pub?output=csv di sini
+    csvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vS7d6xYug7GDXFrNp9_J5npklt162pyor4b2pr5BEeAjNT93_uoOeOzLZliwl5rKV72EdUWOQ7VV8rs/pub?gid=1698260452&single=true&output=csv",     // Tempel link https://docs.google.com/spreadsheets/d/e/.../pub?output=csv di sini
     refreshIntervalSeconds: 15 // Otomatis perbarui harga/kurs setiap 60 detik
   },
 
